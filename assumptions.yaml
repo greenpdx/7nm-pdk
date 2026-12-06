@@ -1,0 +1,127 @@
+# Every number used that is not computed, with a short reason.
+# Lengths in nm, voltages in V, temperatures in C, masses in units of the free electron mass.
+
+nodes:
+  7nm:
+    gate_length: 7            # spec
+    sheet_thickness: 4        # spec
+    sheet_width: 12           # spec
+    sheets: 3                 # spec
+    eot: 0.6                  # spec, SiO2-equivalent thickness of the gate stack
+    underlap: 4               # spec: spacer length; the channel under it is undoped
+    gate_pitch: 38            # spec, contacted gate pitch
+    vdd: 0.65                 # spec
+    contact_resistivity: 1.0e-9   # ohm cm2, spec
+  10nm:
+    gate_length: 10
+    sheet_thickness: 5
+    sheet_width: 15
+    sheets: 3
+    eot: 0.7
+    underlap: 5
+    gate_pitch: 42
+    vdd: 0.70
+    contact_resistivity: 1.0e-9
+  5nm:
+    gate_length: 5
+    sheet_thickness: 3
+    sheet_width: 10
+    sheets: 3
+    eot: 0.5
+    underlap: 3
+    gate_pitch: 34
+    vdd: 0.60
+    contact_resistivity: 1.0e-9
+
+device:
+  source_drain_length: 8      # length of doped source and drain simulated each side; long enough that the far end is neutral
+  source_drain_doping: 1.0e+20 # cm-3, typical degenerate epi doping; abrupt at the spacer edge (no tail into the underlap)
+  channel_doping: 0           # undoped channel, usual for nanosheets; threshold set by the work function
+  eps_si: 11.7
+  eps_ox: 3.9                 # the EOT layer is SiO2-equivalent by definition; the same thin layer
+                              # covers the underlap and source/drain in the NEGF plane, with no gate on it
+  gate_model: double_gate     # gates on top and bottom of each sheet; the sheet sides (thickness 3-5 nm against width 10-15 nm) are left out
+  width_normalization: perimeter  # currents per um are per um of 2 (W + T) per sheet, the usual nanosheet W_eff
+  ioff_target: 1.0e-9         # A/um at Vgs = 0, Vds = VDD, 25 C, spec
+  barrier: hard_wall          # wavefunctions vanish at the Si/oxide interface (barrier ~3 eV)
+
+grid:
+  dx: 0.2                     # transport direction; well under the shortest wavelength that carries current
+  dz: 0.1                     # across the sheet; an integer number of cells for every EOT and thickness
+  de: 0.0005                  # eV, energy step of the NEGF integral
+  e_above: 15                 # integrate up to the highest Fermi level plus this many kT
+
+carriers:
+  # Silicon, (100) sheets, transport along <110>. Parabolic bands.
+  nmos:
+    - {name: delta2, degeneracy: 4, m_confined: 0.916, m_transport: 0.19, m_width: 0.19,
+       why: "two valleys with the heavy mass across the sheet, times spin"}
+    - {name: delta4, degeneracy: 8, m_confined: 0.19, m_transport: 0.315, m_width: 0.315,
+       why: "four in-plane valleys; along <110> each has 2/(1/ml+1/mt) = 0.315 in plane, times spin"}
+  pmos:
+    - {name: heavy_hole, degeneracy: 2, m_confined: 0.29, m_transport: 0.25, m_width: 0.25,
+       why: "single-band heavy hole, warping averaged out; a coarse stand-in for k.p"}
+    - {name: light_hole, degeneracy: 2, m_confined: 0.20, m_transport: 0.15, m_width: 0.15,
+       why: "single-band light hole, same caveat"}
+  subbands: 3                 # subbands kept per valley across the sheet; the next one is > 0.4 eV higher at 7 nm
+
+parasitics:
+  # Stage 2. Geometry around the device that the spec does not give.
+  sheet_gap: {10nm: 9, 7nm: 8, 5nm: 7}       # vertical space between sheets, filled by gate and inner spacer
+  gate_above_stack: 15        # gate metal height above the top sheet
+  contact_above_stack: 15     # trench contact height above the top sheet
+  spacer_eps: 5.0             # SiOCN-like low-k spacer between gate and contact (and inner spacers)
+  epi_resistivity: {nmos: 0.8e-3, pmos: 1.5e-3}  # ohm cm, Si:P and SiGe:B near 1e20-1e21 cm-3
+  # current path in the epi: from the contact down to the middle of the stack, through the
+  # contact footprint (contact length x sheet width)
+  metal_pitch: {10nm: 30, 7nm: 27, 5nm: 24}    # M1 pitch about 0.7 x contacted gate pitch
+  metal_aspect: 2.0           # thickness / width, width = half pitch
+  ild_eps: 2.7                # low-k between wires
+  cell_tracks: 6              # cell height in M1 tracks
+
+sweep:
+  vgs_step: 0.025             # spec
+  vds_step: 0.05              # spec
+  temperatures: [25]          # baseline: 25 C only; 85 C after the inverter baseline
+  tune_vgs_margin: 0.80       # the work-function search sweeps Vgs this far below 0 at Vds = VDD
+
+pdk:
+  # Stage 7: the routing stack in the tech LEF. Not computed: chosen to fit the cells.
+  # M1 is the cells' layer (pitch from parasitics.metal_pitch); M2 runs on the gate pitch so
+  # its tracks meet the pins; above, pitches double and quadruple, as in published 7 nm stacks.
+  # Sheet resistance from copper's size effect: about 7, 4 and 3 uOhm cm at the 1x, 2x and
+  # 4x widths, thickness = 2 x width. Capacitance per um: the M1 value from the field solver
+  # (parasitics/<node>.json) on every layer (wider wires sit farther apart).
+  database_microns: 4000      # 0.25 nm grid: holds half the 13.5 nm M1 width and CPP / 4
+  layers:                     # name, direction, pitch (x M1 pitch, or "cpp"), width (x pitch)
+    - [M1, HORIZONTAL, 1, 0.5]
+    - [M2, VERTICAL, cpp, 0.5]
+    - [M3, HORIZONTAL, 1, 0.5]
+    - [M4, VERTICAL, 2, 0.5]
+    - [M5, HORIZONTAL, 2, 0.5]
+    - [M6, VERTICAL, 4, 0.5]
+    - [M7, HORIZONTAL, 4, 0.5]
+  resistivity_uohm_cm: {1: 7.0, 2: 4.0, 4: 3.0}
+  via_resistance_ohm: {1: 30.0, 2: 10.0, 4: 5.0}
+  gds:                        # layer numbers in the cells' GDS (datatype 0 drawing, 2 pin, 1 label)
+    ACTIVE: 1
+    GATE: 7
+    M1: 19
+    V1: 21
+    M2: 20
+    V2: 25
+    M3: 30
+    V3: 35
+    M4: 40
+    V4: 45
+    M5: 50
+    V5: 55
+    M6: 60
+    V6: 65
+    M7: 70
+    BOUNDARY: 235
+
+baseline:
+  node: 7nm
+  corner: tt
+  temperature: 25

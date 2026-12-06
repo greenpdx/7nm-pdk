@@ -1,0 +1,782 @@
+{
+ "INV_X1": {
+  "ptm22": "inv_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 2
+ },
+ "NAND4_X1": {
+  "ptm22": "nand4_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B and C and D)"
+  },
+  "devices": 8
+ },
+ "DFF_X1": {
+  "ptm22": "dfxtp_1",
+  "kind": "flop",
+  "inputs": [
+   "CLK",
+   "D"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "flop"
+  },
+  "devices": 22
+ },
+ "INV_X2": {
+  "ptm22": "inv_2",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 2
+ },
+ "INV_X4": {
+  "ptm22": "inv_4",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 2
+ },
+ "INV_X8": {
+  "ptm22": "inv_8",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 4
+ },
+ "BUF_X1": {
+  "ptm22": "buf_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "BUF_X2": {
+  "ptm22": "buf_2",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "BUF_X4": {
+  "ptm22": "buf_4",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "BUF_X8": {
+  "ptm22": "buf_8",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 6
+ },
+ "CLKBUF_X1": {
+  "ptm22": "clkbuf_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "CLKBUF_X4": {
+  "ptm22": "clkbuf_4",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "NAND2_X1": {
+  "ptm22": "nand2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B)"
+  },
+  "devices": 4
+ },
+ "NAND2_X2": {
+  "ptm22": "nand2_2",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B)"
+  },
+  "devices": 4
+ },
+ "NAND3_X1": {
+  "ptm22": "nand3_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B and C)"
+  },
+  "devices": 6
+ },
+ "NOR2_X1": {
+  "ptm22": "nor2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B)"
+  },
+  "devices": 4
+ },
+ "NOR2_X2": {
+  "ptm22": "nor2_2",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B)"
+  },
+  "devices": 4
+ },
+ "NOR3_X1": {
+  "ptm22": "nor3_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B or C)"
+  },
+  "devices": 6
+ },
+ "AOI21_X1": {
+  "ptm22": "aoi21_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or B1)"
+  },
+  "devices": 6
+ },
+ "AOI22_X1": {
+  "ptm22": "aoi22_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2))"
+  },
+  "devices": 8
+ },
+ "OAI21_X1": {
+  "ptm22": "oai21_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and B1)"
+  },
+  "devices": 6
+ },
+ "OAI22_X1": {
+  "ptm22": "oai22_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and (B1 or B2))"
+  },
+  "devices": 8
+ },
+ "NOR4_X1": {
+  "ptm22": "nor4_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B or C or D)"
+  },
+  "devices": 8
+ },
+ "AOI211_X1": {
+  "ptm22": "aoi211_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or B1 or C1)"
+  },
+  "devices": 8
+ },
+ "AOI221_X1": {
+  "ptm22": "aoi221_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2) or C1)"
+  },
+  "devices": 10
+ },
+ "AOI222_X1": {
+  "ptm22": "aoi222_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2) or (C1 and C2))"
+  },
+  "devices": 12
+ },
+ "OAI211_X1": {
+  "ptm22": "oai211_1",
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and B1 and C1)"
+  },
+  "devices": 8
+ },
+ "AND2_X1": {
+  "ptm22": "and2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B"
+  },
+  "devices": 6
+ },
+ "AND2_X2": {
+  "ptm22": "and2_2",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B"
+  },
+  "devices": 6
+ },
+ "AND3_X1": {
+  "ptm22": "and3_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B and C"
+  },
+  "devices": 8
+ },
+ "OR2_X1": {
+  "ptm22": "or2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B"
+  },
+  "devices": 6
+ },
+ "OR2_X2": {
+  "ptm22": "or2_2",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B"
+  },
+  "devices": 6
+ },
+ "OR3_X1": {
+  "ptm22": "or3_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B or C"
+  },
+  "devices": 8
+ },
+ "AND4_X1": {
+  "ptm22": "and4_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B and C and D"
+  },
+  "devices": 10
+ },
+ "OR4_X1": {
+  "ptm22": "or4_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B or C or D"
+  },
+  "devices": 10
+ },
+ "XOR2_X1": {
+  "ptm22": "xor2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "A != B"
+  },
+  "devices": 12
+ },
+ "XNOR2_X1": {
+  "ptm22": "xnor2_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "A == B"
+  },
+  "devices": 12
+ },
+ "MUX2_X1": {
+  "ptm22": "mux2_1",
+  "kind": "comb",
+  "inputs": [
+   "A0",
+   "A1",
+   "S"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A1 if S else A0"
+  },
+  "devices": 12
+ },
+ "MUX4_X1": {
+  "ptm22": "mux4_1",
+  "kind": "comb",
+  "inputs": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "S0",
+   "S1"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "(A0, A1, A2, A3)[S0 + 2 * S1]"
+  },
+  "devices": 28
+ },
+ "HA_X1": {
+  "ptm22": "ha_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "COUT",
+   "SUM"
+  ],
+  "function": {
+   "SUM": "A != B",
+   "COUT": "A and B"
+  },
+  "devices": 18
+ },
+ "FA_X1": {
+  "ptm22": "fa_1",
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "CIN"
+  ],
+  "outputs": [
+   "COUT",
+   "SUM"
+  ],
+  "function": {
+   "SUM": "(A + B + CIN) % 2 == 1",
+   "COUT": "(A + B + CIN) >= 2"
+  },
+  "devices": 28
+ },
+ "TIEHI_X1": {
+  "ptm22": "tiehi_1",
+  "kind": "comb",
+  "inputs": [],
+  "outputs": [
+   "HI"
+  ],
+  "function": {
+   "HI": "True"
+  },
+  "devices": 2
+ },
+ "TIELO_X1": {
+  "ptm22": "tielo_1",
+  "kind": "comb",
+  "inputs": [],
+  "outputs": [
+   "LO"
+  ],
+  "function": {
+   "LO": "False"
+  },
+  "devices": 2
+ },
+ "LATCH_X1": {
+  "ptm22": "dlxtp_1",
+  "kind": "latch",
+  "inputs": [
+   "D",
+   "GATE"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "latch"
+  },
+  "devices": 14
+ },
+ "DFFR_X1": {
+  "ptm22": "dfrtp_1",
+  "kind": "flop",
+  "inputs": [
+   "CLK",
+   "D",
+   "RESET_B"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "flop"
+  },
+  "devices": 26
+ },
+ "ICG_X1": {
+  "ptm22": "dlclkp_1",
+  "kind": "clockgate",
+  "inputs": [
+   "CLK",
+   "GATE"
+  ],
+  "outputs": [
+   "GCLK"
+  ],
+  "function": {
+   "GCLK": "clock gate"
+  },
+  "devices": 16
+ },
+ "TAP_X1": {
+  "ptm22": "tapvpwrvgnd_1",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "FILL_X1": {
+  "ptm22": "fill_1",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "FILL_X2": {
+  "ptm22": "fill_2",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "FILL_X4": {
+  "ptm22": "fill_4",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "FILL_X8": {
+  "ptm22": "fill_8",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "DECAP_X4": {
+  "ptm22": "decap_4",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 2
+ },
+ "DECAP_X8": {
+  "ptm22": "decap_8",
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 4
+ },
+ "ANTENNA_X1": {
+  "ptm22": "diode_2",
+  "kind": "physical",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ }
+}

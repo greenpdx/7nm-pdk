@@ -1,0 +1,32 @@
+{
+ "node": "7nm",
+ "gate_contact": {
+  "c_gate_source": 6.577499266409053e-18,
+  "c_gate_drain": 6.5774992664090524e-18,
+  "c_source_drain": 6.609222277602844e-20,
+  "c_gate_overlap": 0.0,
+  "contact_length_nm": 23,
+  "stack_height_nm": 36,
+  "c_gate_contact_per_um": 5.48124938867421e-16
+ },
+ "series_resistance_ohm": {
+  "nmos": {
+   "contact": 362.3188405797101,
+   "epi": 521.7391304347826,
+   "total": 884.0579710144928
+  },
+  "pmos": {
+   "contact": 362.3188405797101,
+   "epi": 978.2608695652174,
+   "total": 1340.5797101449275
+  }
+ },
+ "m1": {
+  "pitch_nm": 27,
+  "width_nm": 13.5,
+  "thickness_nm": 27.0,
+  "c_per_um": 1.671829038124509e-16,
+  "c_coupling_per_um": 5.997584943782047e-17
+ },
+ "cell_height_nm": 162
+}

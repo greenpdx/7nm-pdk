@@ -1,0 +1,95 @@
+
+10. Printing statistics.
+
+=== counter32 ===
+
+   Number of wires:                136
+   Number of wire bits:            136
+   Number of public wires:          35
+   Number of public wire bits:      35
+   Number of ports:                 35
+   Number of port bits:             35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                133
+     AND2_X1                         4
+     AND3_X1                         6
+     AOI21_X1                       25
+     DFF_X1                         32
+     INV_X1                          8
+     NAND2_X1                        2
+     NAND3_X1                        3
+     NAND4_X1                        5
+     NOR2_X1                         9
+     NOR3_X1                        17
+     NOR4_X1                         3
+     OAI21_X1                       19
+
+   Chip area for module '\counter32': 5.952852
+     of which used for sequential elements: 3.545856 (59.57%)
+
+
+Startpoint: _202_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _230_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ _202_/CLK (DFF_X1)
+   0.01497    0.01497 ^ _202_/Q (DFF_X1)
+   0.00672    0.02169 v _120_/Y (NAND4_X1)
+   0.00797    0.02966 ^ _135_/Y (NOR4_X1)
+   0.00700    0.03666 v _168_/Y (NAND4_X1)
+   0.00843    0.04509 ^ _176_/Y (NOR4_X1)
+   0.00643    0.05152 v _184_/Y (NAND4_X1)
+   0.00610    0.05761 ^ _192_/Y (NOR4_X1)
+   0.00358    0.06119 v _194_/Y (OAI21_X1)
+   0.00311    0.06430 ^ _195_/Y (AOI21_X1)
+   0.00000    0.06430 ^ _230_/D (DFF_X1)
+              0.06430   data arrival time
+
+   1.00000    1.00000   clock clk (rise edge)
+   0.00000    1.00000   clock network delay (ideal)
+   0.00000    1.00000   clock reconvergence pessimism
+              1.00000 ^ _230_/CLK (DFF_X1)
+   0.00018    1.00018   library setup time
+              1.00018   data required time
+---------------------------------------------------------------
+              1.00018   data required time
+             -0.06430   data arrival time
+---------------------------------------------------------------
+              0.93588   slack (MET)
+
+
+Startpoint: en (input port clocked by clk)
+Endpoint: _231_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ input external delay
+   0.00000    0.00000 ^ en (in)
+   0.00176    0.00176 v _197_/Y (AOI21_X1)
+   0.00000    0.00176 v _231_/D (DFF_X1)
+              0.00176   data arrival time
+
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ _231_/CLK (DFF_X1)
+   0.00158    0.00158   library hold time
+              0.00158   data required time
+---------------------------------------------------------------
+              0.00158   data required time
+             -0.00176   data arrival time
+---------------------------------------------------------------
+              0.00018   slack (MET)
+
+
