@@ -1,0 +1,7 @@
+# sub10_7nm's .magicrc: LibreLane's Magic steps start from this. Made by pdk/package.py.
+set SUB10_MAGIC [file dirname [file normalize [info script]]]
+tech load $SUB10_MAGIC/sub10_7nm.tech
+if {[tech name] != "sub10_7nm"} {quit -noprompt}
+source $SUB10_MAGIC/sub10_7nm.tcl
+snap internal
+ext2spice scale off

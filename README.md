@@ -74,13 +74,19 @@ The finished PDK is in `pdk_7nm/`, in the open_pdks layout:
 | Path | What |
 | --- | --- |
 | `libs.ref/sub10_7nm_sc/lib/sub10_7nm_tt_0p65v_25c.lib` | Liberty timing and power |
-| `libs.ref/sub10_7nm_sc/techlef/sub10_7nm_sc.tlef` | tech LEF: site, 7 metals, vias, R and C |
+| `libs.ref/sub10_7nm_sc/techlef/sub10_7nm_sc__nom.tlef` | tech LEF: site, 7 metals, vias, R and C |
 | `libs.ref/sub10_7nm_sc/lef/sub10_7nm_sc.lef` | the cells' LEF abstracts |
 | `libs.ref/sub10_7nm_sc/gds/sub10_7nm_sc.gds` | the cells' layouts |
 | `libs.ref/sub10_7nm_sc/spice/sub10_7nm_sc.spice` | the cells as transistor netlists with RC |
 | `libs.ref/sub10_7nm_sc/cells.json` | each cell's pins, kind and function |
 | `libs.tech/ngspice/bsimcmg_7nm.lib` | the transistor models, `nfet_7` and `pfet_7` |
 | `libs.tech/klayout/sub10_7nm.map` | LEF/DEF layers to GDS |
+| `libs.tech/klayout/sub10_7nm.lyp`, `.lyt` | KLayout's layer properties and technology |
+| `libs.tech/magic/sub10_7nm.tech`, `.magicrc`, `.tcl` | Magic's tech file and setup, for a design's extraction for LVS |
+| `libs.tech/netgen/sub10_7nm_setup.tcl` | Netgen's setup, for a design's LVS |
+| `libs.tech/librelane/` | LibreLane's PDK config, the cell library's config and tracks, `meta.json`, the flow's steps this PDK leaves out, and `defaults.json`, design settings sized for these cells (the hold margin, the clock tree's sink groups) |
+| `libs.tech/openrcx/sub10_7nm.rules` | OpenRCX's rules: capacitance of each metal over, under and between the others, for a routed design's extraction and final timing; `stack.json`, the metals they are made from |
+| `libs.tech/creda/sub10_7nm.stack` | a 3D layer stack for viewers |
 
 To synthesize and time a design:
 
@@ -116,6 +122,7 @@ cell netlists:
 | 5 | `make char` | Liberty from lctime, with leakage from ngspice (`char/`) |
 | 6 | `make checks` | every cell against its function, the flip-flop's behaviour, and FO4 Liberty vs ngspice |
 | 7 | `make pdk demo` | `pdk_7nm/`, then Yosys and OpenSTA on a 32-bit counter and a small demo |
+| 8 | `make rcx` | OpenRCX's rules: its calibration patterns, a 2-D field solve of each (`pdk/rcx_reference.py`), the rules, and a check that OpenRCX extracts the patterns as solved (needs OpenROAD; not part of `make all`) |
 
 The device and model stages take a few minutes. Timing the library takes hours, mostly
 for the flip-flops.
@@ -135,6 +142,10 @@ for the flip-flops.
 - **No routing wires** in the speed numbers above. Long wires will slow real designs.
 - **No DRC or LVS decks** yet. The layouts are drawn from the rules, but are not checked by a
   rule deck.
+- **Crossing layers as plates:** OpenRCX's rules take the layer over or under a wire as a solid
+  plate, so capacitance to crossing wires is an upper bound, and one set of rules serves every
+  corner. A wire beside one of another layer, and a lone wire, come out up to half low in
+  OpenRCX's own check.
 - **Not timed:**
   - the latch, because lctime does not characterize latches;
   - the clock gate;

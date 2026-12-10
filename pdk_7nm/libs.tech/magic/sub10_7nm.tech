@@ -1,0 +1,394 @@
+# sub10_7nm's Magic tech: a predictive nanosheet process, which no fab makes.
+# Made by pdk/package.py. Lengths in lambda: 0.5 nm.
+tech
+  format 35
+  sub10_7nm
+end
+
+version
+  version 1
+  description "sub10_7nm: for LibreLane (stream-out, LEF, LVS extraction)"
+end
+
+planes
+  active
+  gate
+  metal1
+  metal2
+  metal3
+  metal4
+  metal5
+  metal6
+  metal7
+  comment
+end
+
+types
+  active active
+  gate gate
+  metal1 m1,metal1
+  metal1 v1
+ -metal1 obsm1
+  metal2 m2,metal2
+  metal2 v2
+ -metal2 obsm2
+  metal3 m3,metal3
+  metal3 v3
+ -metal3 obsm3
+  metal4 m4,metal4
+  metal4 v4
+ -metal4 obsm4
+  metal5 m5,metal5
+  metal5 v5
+ -metal5 obsm5
+  metal6 m6,metal6
+  metal6 v6
+ -metal6 obsm6
+  metal7 m7,metal7
+ -metal7 obsm7
+  comment boundary
+end
+
+contact
+  v1 m1 m2
+  v2 m2 m3
+  v3 m3 m4
+  v4 m4 m5
+  v5 m5 m6
+  v6 m6 m7
+  stackable
+end
+
+aliases
+  allm1 *m1
+  allm2 *m2
+  allm3 *m3
+  allm4 *m4
+  allm5 *m5
+  allm6 *m6
+  allm7 *m7
+end
+
+styles
+  styletype mos
+  active 2
+  gate 3
+  m1 20
+  obsm1 20
+  v1 20 32
+  m2 21
+  obsm2 21
+  v2 21 32
+  m3 22
+  obsm3 22
+  v3 22 32
+  m4 23
+  obsm4 23
+  v4 23 32
+  m5 24
+  obsm5 24
+  v5 24 32
+  m6 25
+  obsm6 25
+  v6 25 32
+  m7 26
+  obsm7 26
+  boundary 33
+end
+
+compose
+  paint m1 obsm1 m1
+  paint v1 obsm1 v1
+  paint m2 obsm2 m2
+  paint v1 obsm2 v1
+  paint v2 obsm2 v2
+  paint m3 obsm3 m3
+  paint v2 obsm3 v2
+  paint v3 obsm3 v3
+  paint m4 obsm4 m4
+  paint v3 obsm4 v3
+  paint v4 obsm4 v4
+  paint m5 obsm5 m5
+  paint v4 obsm5 v4
+  paint v5 obsm5 v5
+  paint m6 obsm6 m6
+  paint v5 obsm6 v5
+  paint v6 obsm6 v6
+  paint m7 obsm7 m7
+  paint v6 obsm7 v6
+end
+
+connect
+  active active
+  gate gate
+  allm1 allm1
+  allm2 allm2
+  allm3 allm3
+  allm4 allm4
+  allm5 allm5
+  allm6 allm6
+  allm7 allm7
+end
+
+cifoutput
+style gdsii
+ scalefactor 5 angstroms
+ options calma-permissive-labels
+
+ layer ACTIVE active
+  calma 1 0
+ layer GATE gate
+  calma 7 0
+ layer M1 allm1
+  calma 19 0
+ layer M1PIN
+  labels allm1 port
+  calma 19 2
+ layer M1TXT
+  labels allm1
+  calma 19 1
+ layer M2 allm2
+  calma 20 0
+ layer M2PIN
+  labels allm2 port
+  calma 20 2
+ layer M2TXT
+  labels allm2
+  calma 20 1
+ layer M3 allm3
+  calma 30 0
+ layer M3PIN
+  labels allm3 port
+  calma 30 2
+ layer M3TXT
+  labels allm3
+  calma 30 1
+ layer M4 allm4
+  calma 40 0
+ layer M4PIN
+  labels allm4 port
+  calma 40 2
+ layer M4TXT
+  labels allm4
+  calma 40 1
+ layer M5 allm5
+  calma 50 0
+ layer M5PIN
+  labels allm5 port
+  calma 50 2
+ layer M5TXT
+  labels allm5
+  calma 50 1
+ layer M6 allm6
+  calma 60 0
+ layer M6PIN
+  labels allm6 port
+  calma 60 2
+ layer M6TXT
+  labels allm6
+  calma 60 1
+ layer M7 allm7
+  calma 70 0
+ layer M7PIN
+  labels allm7 port
+  calma 70 2
+ layer M7TXT
+  labels allm7
+  calma 70 1
+ layer V1 v1
+  calma 21 0
+ layer V2 v2
+  calma 25 0
+ layer V3 v3
+  calma 35 0
+ layer V4 v4
+  calma 45 0
+ layer V5 v5
+  calma 55 0
+ layer V6 v6
+  calma 65 0
+ templayer CELLBOUND
+  boundary
+ layer BOUNDARY boundary
+  or CELLBOUND
+  calma 235 0
+end
+
+cifinput
+style gdsii
+ scalefactor 5 angstroms
+ options ignore-unknown-layer-labels
+
+ layer active ACTIVE
+ calma ACTIVE 1 0
+ layer gate GATE
+ calma GATE 7 0
+ layer m1 M1,M1PIN,M1TXT
+  labels M1
+  labels M1PIN port
+  labels M1TXT text
+ calma M1 19 0
+ calma M1PIN 19 2
+ calma M1TXT 19 1
+ layer m2 M2,M2PIN,M2TXT
+  labels M2
+  labels M2PIN port
+  labels M2TXT text
+ calma M2 20 0
+ calma M2PIN 20 2
+ calma M2TXT 20 1
+ layer m3 M3,M3PIN,M3TXT
+  labels M3
+  labels M3PIN port
+  labels M3TXT text
+ calma M3 30 0
+ calma M3PIN 30 2
+ calma M3TXT 30 1
+ layer m4 M4,M4PIN,M4TXT
+  labels M4
+  labels M4PIN port
+  labels M4TXT text
+ calma M4 40 0
+ calma M4PIN 40 2
+ calma M4TXT 40 1
+ layer m5 M5,M5PIN,M5TXT
+  labels M5
+  labels M5PIN port
+  labels M5TXT text
+ calma M5 50 0
+ calma M5PIN 50 2
+ calma M5TXT 50 1
+ layer m6 M6,M6PIN,M6TXT
+  labels M6
+  labels M6PIN port
+  labels M6TXT text
+ calma M6 60 0
+ calma M6PIN 60 2
+ calma M6TXT 60 1
+ layer m7 M7,M7PIN,M7TXT
+  labels M7
+  labels M7PIN port
+  labels M7TXT text
+ calma M7 70 0
+ calma M7PIN 70 2
+ calma M7TXT 70 1
+ layer v1 V1
+ calma V1 21 0
+ layer v2 V2
+ calma V2 25 0
+ layer v3 V3
+ calma V3 35 0
+ layer v4 V4
+ calma V4 45 0
+ layer v5 V5
+ calma V5 55 0
+ layer v6 V6
+ calma V6 65 0
+ layer boundary BOUNDARY
+ calma BOUNDARY 235 0
+end
+
+drc
+ style drc variants (fast),(full)
+
+ width allm1 27 "M1.W: M1 width < 13.5 nm"
+ spacing allm1 allm1 27 touching_ok "M1.S: M1 spacing < 13.5 nm"
+ width v1 27 "V1.W: V1 width < 13.5 nm"
+ spacing v1 v1 27 touching_ok "V1.S: V1 spacing < 13.5 nm"
+ width allm2 38 "M2.W: M2 width < 19 nm"
+ spacing allm2 allm2 38 touching_ok "M2.S: M2 spacing < 19 nm"
+ width v2 27 "V2.W: V2 width < 13.5 nm"
+ spacing v2 v2 49 touching_ok "V2.S: V2 spacing < 24.5 nm"
+ width allm3 27 "M3.W: M3 width < 13.5 nm"
+ spacing allm3 allm3 27 touching_ok "M3.S: M3 spacing < 13.5 nm"
+ width v3 27 "V3.W: V3 width < 13.5 nm"
+ spacing v3 v3 27 touching_ok "V3.S: V3 spacing < 13.5 nm"
+ width allm4 54 "M4.W: M4 width < 27 nm"
+ spacing allm4 allm4 54 touching_ok "M4.S: M4 spacing < 27 nm"
+ width v4 54 "V4.W: V4 width < 27 nm"
+ spacing v4 v4 54 touching_ok "V4.S: V4 spacing < 27 nm"
+ width allm5 54 "M5.W: M5 width < 27 nm"
+ spacing allm5 allm5 54 touching_ok "M5.S: M5 spacing < 27 nm"
+ width v5 54 "V5.W: V5 width < 27 nm"
+ spacing v5 v5 54 touching_ok "V5.S: V5 spacing < 27 nm"
+ width allm6 108 "M6.W: M6 width < 54 nm"
+ spacing allm6 allm6 108 touching_ok "M6.S: M6 spacing < 54 nm"
+ width v6 108 "V6.W: V6 width < 54 nm"
+ spacing v6 v6 108 touching_ok "V6.S: V6 spacing < 54 nm"
+ width allm7 108 "M7.W: M7 width < 54 nm"
+ spacing allm7 allm7 108 touching_ok "M7.S: M7 spacing < 54 nm"
+end
+
+lef
+  routing m1 M1
+  routing m2 M2
+  routing m3 M3
+  routing m4 M4
+  routing m5 M5
+  routing m6 M6
+  routing m7 M7
+  cut v1 V1
+  cut v2 V2
+  cut v3 V3
+  cut v4 V4
+  cut v5 V5
+  cut v6 V6
+  obs obsm1 M1
+  obs obsm2 M2
+  obs obsm3 M3
+  obs obsm4 M4
+  obs obsm5 M5
+  obs obsm6 M6
+  obs obsm7 M7
+  obs obsm1 V1
+  obs obsm2 V2
+  obs obsm3 V3
+  obs obsm4 V4
+  obs obsm5 V5
+  obs obsm6 V6
+end
+
+extract
+ style ngspice
+ cscale 1
+ lambda 0.05
+ units microns
+ step 10
+ sidehalo 1
+
+ planeorder active 0
+ planeorder gate 1
+ planeorder metal1 2
+ planeorder metal2 3
+ planeorder metal3 4
+ planeorder metal4 5
+ planeorder metal5 6
+ planeorder metal6 7
+ planeorder metal7 8
+ planeorder comment 9
+ resist allm1/metal1 2593
+ contact v1 30000
+ resist allm2/metal2 1842
+ contact v2 30000
+ resist allm3/metal3 2593
+ contact v3 30000
+ resist allm4/metal4 741
+ contact v4 10000
+ resist allm5/metal5 741
+ contact v5 10000
+ resist allm6/metal6 278
+ contact v6 5000
+ resist allm7/metal7 278
+end
+
+wiring
+end
+
+router
+end
+
+plowing
+end
+
+plot
+end

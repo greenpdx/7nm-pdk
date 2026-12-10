@@ -3,3 +3,4 @@ models/vendor/
 models/osdi/
 char/build/
 __pycache__/
+build/
