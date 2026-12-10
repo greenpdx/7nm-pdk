@@ -1,0 +1,121 @@
+{
+ "node": "7nm",
+ "vdd": 0.65,
+ "avt_mv_um": 0.75,
+ "c_wire_af": 25.1,
+ "c_node_af": 75.8,
+ "noise_mv": 7.37,
+ "sigma_vth_mv": {
+  "pu": 36.5,
+  "pd": 28.9,
+  "pg": 33.4,
+  "rpd": 28.9
+ },
+ "cases": {
+  "10t_0.1ns": {
+   "cells": 2048,
+   "mean_mv": -1.54,
+   "sigma_mv": 70.46,
+   "mean_error_mv": 1.56,
+   "ones": 0.4941,
+   "not_settled": 0
+  },
+  "10t_10ns": {
+   "cells": 2048,
+   "mean_mv": -3.48,
+   "sigma_mv": 60.03,
+   "mean_error_mv": 1.33,
+   "ones": 0.4883,
+   "not_settled": 0
+  },
+  "10t_1us": {
+   "cells": 2048,
+   "mean_mv": -0.89,
+   "sigma_mv": 34.82,
+   "mean_error_mv": 0.77,
+   "ones": 0.4961,
+   "not_settled": 0
+  },
+  "6t_0.1ns": {
+   "cells": 2048,
+   "mean_mv": -1.81,
+   "sigma_mv": 73.56,
+   "mean_error_mv": 1.63,
+   "ones": 0.4956,
+   "not_settled": 0
+  },
+  "6t_10ns": {
+   "cells": 2048,
+   "mean_mv": -3.78,
+   "sigma_mv": 61.06,
+   "mean_error_mv": 1.35,
+   "ones": 0.4917,
+   "not_settled": 0
+  },
+  "6t_1us": {
+   "cells": 2048,
+   "mean_mv": -0.63,
+   "sigma_mv": 34.27,
+   "mean_error_mv": 0.76,
+   "ones": 0.4951,
+   "not_settled": 0
+  },
+  "8t_0.1ns": {
+   "cells": 2048,
+   "mean_mv": 12.55,
+   "sigma_mv": 70.7,
+   "mean_error_mv": 1.56,
+   "ones": 0.5728,
+   "not_settled": 0
+  },
+  "8t_10ns": {
+   "cells": 2048,
+   "mean_mv": 5.6,
+   "sigma_mv": 58.68,
+   "mean_error_mv": 1.3,
+   "ones": 0.5557,
+   "not_settled": 0
+  },
+  "8t_1us": {
+   "cells": 2048,
+   "mean_mv": 1.01,
+   "sigma_mv": 33.96,
+   "mean_error_mv": 0.75,
+   "ones": 0.5166,
+   "not_settled": 0
+  },
+  "10t_c+10%_0.1ns": {
+   "cells": 2048,
+   "mean_mv": 1.37,
+   "sigma_mv": 69.94,
+   "mean_error_mv": 1.55,
+   "ones": 0.5107,
+   "not_settled": 0
+  },
+  "10t_c+10%_10ns": {
+   "cells": 2048,
+   "mean_mv": -1.6,
+   "sigma_mv": 59.67,
+   "mean_error_mv": 1.32,
+   "ones": 0.5059,
+   "not_settled": 0
+  },
+  "10t_c+10%_1us": {
+   "cells": 2048,
+   "mean_mv": -0.55,
+   "sigma_mv": 34.77,
+   "mean_error_mv": 0.77,
+   "ones": 0.5024,
+   "not_settled": 0
+  }
+ },
+ "model": {
+  "cell": "10t",
+  "ramp": "1us",
+  "offset_sigma_mv": 34.82,
+  "offset_mean_mv": -0.89,
+  "noise_mv": 7.37,
+  "stable_share": 0.632,
+  "distance_same_chip": 0.0921
+ }
+}
