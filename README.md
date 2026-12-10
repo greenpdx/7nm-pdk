@@ -69,6 +69,13 @@ A 32-bit counter maps to 133 cells in 5.95 µm² and times at 15.6 GHz.
 | ss | threshold +30 mV, mobility ×0.9 | 0.585 V | 100 °C | 4.26 ps | `sub10_7nm_ss_0p585v_100c.lib` |
 | ff | threshold −30 mV, mobility ×1.1 | 0.715 V | −40 °C | 2.53 ps | `sub10_7nm_ff_0p715v_n40c.lib` |
 
+Both flip-flops are timed in every corner. Setup and hold, at the middle clock and data slew:
+
+| | tt | ss | ff |
+| --- | --- | --- | --- |
+| DFF_X1 setup, hold | 30.9, 24.2 ps | 49.4, 37.4 ps | 22.5, 19.0 ps |
+| DFFR_X1 setup, hold | 30.8, 22.4 ps | 48.6, 34.7 ps | 22.7, 17.7 ps |
+
 No fab stands behind the spreads. They are the usual size for a process of this kind, and
 `assumptions.yaml` gives each with its reason. The temperature dependence is not assumed:
 the NEGF runs again at −40 and 100 °C and the model is fitted to it. The typical process
@@ -175,6 +182,23 @@ preload bits and `+fuse_weak=<n>` to make one fuse fail to blow.
 For timing, tell OpenSTA about the oscillators' clocks, for example
 `create_clock -name dco -period 20 [get_pins u_dco/CLK]`.
 
+## The memory (sub10_7nm_sram)
+
+`sub10_7nm_sram_1rw1r_512x32` is a 512 word by 32 bit memory with one read and write port
+and one read port, 50.0 × 18.5 µm, with LEF, GDS, a Verilog model and Liberty in each
+corner. Every kind of access is simulated on the extracted array in each corner, among
+them both ports on one row and a read with 3 sigma of mismatch.
+
+| | tt | ss | ff |
+| --- | --- | --- | --- |
+| Minimum clock period | 272.6 ps | 359.6 ps | 224.2 ps |
+| Leakage | 2.7 µW | 11.1 µW | 1.0 µW |
+| Energy of a read / a write | 162 / 217 fJ | 124 / 169 fJ | 225 / 293 fJ |
+
+`make sram` runs it. It uses the memory generator of
+[ptm22-pdk](https://github.com/greenpdx/ptm22-pdk), set to this node, so that repository
+must sit beside this one.
+
 ## Design rules
 
 `libs.tech/klayout/sub10_7nm.drc` is a KLayout deck written from `assumptions.yaml`
@@ -202,6 +226,7 @@ The finished PDK is in `pdk_7nm/`, in the open_pdks layout:
 | `libs.ref/sub10_7nm_sc/spice/sub10_7nm_sc.spice` | the cells as transistor netlists with RC |
 | `libs.ref/sub10_7nm_sc/cells.json` | each cell's pins, kind and function |
 | `libs.ref/sub10_7nm_macros/{lef,gds,verilog,lib}/` | the macros' views, and `macros.json` with their sizes and cells |
+| `libs.ref/sub10_7nm_sram/{lef,gds,verilog,lib}/` | the memory macro's views, Liberty in each corner |
 | `libs.ref/sub10_7nm_io/gds/sub10_7nm_io.gds` | the thick-oxide transistors' layouts |
 | `libs.tech/ngspice/bsimcmg_7nm.lib`, `_ss.lib`, `_ff.lib` | the transistor models, `nfet_7` and `pfet_7`, one file a corner |
 | `libs.tech/ngspice/bsimcmg_7nm_io.lib`, `_io_ss.lib`, `_io_ff.lib` | the thick-oxide models, `nfet_io_7` and `pfet_io_7` |
@@ -264,9 +289,11 @@ for the flip-flops.
 ## Limits
 
 - **Corners are assumed spreads**, not a fab's: three of them, no Monte Carlo files.
-- **The slow and fast libraries have no flip-flops yet.** DFF and DFFR are timed in the
-  typical corner only, so the macros with flip-flops have Liberty for that corner only, and
-  the memory has its typical corner only.
+- **The latch has no timing.** lctime cannot time a latch, so LATCH_X1 has its function and
+  leakage in the libraries and no delay tables.
+- **The memory's cold leakage is extrapolated.** At -40 °C ngspice needs a resistor to ground
+  at every node to start, and those leak more than the transistors. Each part is measured
+  with two resistor values and the line through them taken to none.
 - **Ideal transport:** the NEGF is ballistic, with no scattering, so drive currents are an
   upper bound. Series resistance is added in the cell netlists.
 - **No routing wires** in the speed numbers above. Long wires will slow real designs.

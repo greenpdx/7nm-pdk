@@ -39,6 +39,7 @@ import common  # noqa: E402
 CORNER = os.environ.get("SRAM_CORNER", "tt")
 _C = common.corner(NODE, CORNER)
 MODELS = ROOT / "models" / (f"bsimcmg_{NODE}.lib" if CORNER == "tt" else f"bsimcmg_{NODE}_{CORNER}.lib")
+COLD = _C["temp"] < 0
 SLOWER = {"tt": 1.0, "ss": 1.5, "ff": 1.0}[CORNER]      # the benches' clocks and windows against tt's
 
 SHEETS = 3

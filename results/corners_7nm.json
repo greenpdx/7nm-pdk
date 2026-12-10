@@ -7,17 +7,11 @@
  "cells": {
   "count": 56,
   "missing_or_partial": {
-   "ff": [
-    "DFFR_X1",
-    "DFF_X1"
-   ],
+   "ff": [],
    "tt": [],
-   "ss": [
-    "DFFR_X1",
-    "DFF_X1"
-   ]
+   "ss": []
   },
-  "ok": false
+  "ok": true
  },
  "order": {
   "rows": {
@@ -27,19 +21,29 @@
     "ss": 4.257383
    },
    "INV_X1_ps": {
-    "ff": 26.755000000000003,
+    "ff": 26.756,
     "tt": 33.342,
     "ss": 46.529
+   },
+   "DFF_X1_ps": {
+    "ff": 27.926,
+    "tt": 36.759,
+    "ss": 53.53
+   },
+   "DFFR_X1_ps": {
+    "ff": 26.144000000000002,
+    "tt": 34.338,
+    "ss": 50.006
    }
   },
-  "ok": false
+  "ok": true
  },
  "window": {
   "rows": {
    "DFF_X1 ff": {
-    "setup_ps": null,
-    "hold_ps": null,
-    "ok": false
+    "setup_ps": 22.471999999999998,
+    "hold_ps": 18.966,
+    "ok": true
    },
    "DFF_X1 tt": {
     "setup_ps": 30.852999999999998,
@@ -47,14 +51,14 @@
     "ok": true
    },
    "DFF_X1 ss": {
-    "setup_ps": null,
-    "hold_ps": null,
-    "ok": false
+    "setup_ps": 49.35,
+    "hold_ps": 37.426,
+    "ok": true
    },
    "DFFR_X1 ff": {
-    "setup_ps": null,
-    "hold_ps": null,
-    "ok": false
+    "setup_ps": 22.701999999999998,
+    "hold_ps": 17.662,
+    "ok": true
    },
    "DFFR_X1 tt": {
     "setup_ps": 30.789,
@@ -62,12 +66,12 @@
     "ok": true
    },
    "DFFR_X1 ss": {
-    "setup_ps": null,
-    "hold_ps": null,
-    "ok": false
+    "setup_ps": 48.552,
+    "hold_ps": 34.681999999999995,
+    "ok": true
    }
   },
-  "ok": false
+  "ok": true
  },
  "leakage": {
   "missing": {
@@ -81,5 +85,5 @@
   "ok": true,
   "output": ""
  },
- "ok": false
+ "ok": true
 }

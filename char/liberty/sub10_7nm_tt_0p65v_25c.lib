@@ -77,6 +77,7 @@ library (sub10_7nm_tt_0p65v_25c) {
       when : "A";
       value : 0.0664277;
     }
+    cell_footprint : "INV";
     pg_pin (VDD) {
       pg_type : "primary_power";
       voltage_name : "VDD";
@@ -89,9 +90,9 @@ library (sub10_7nm_tt_0p65v_25c) {
       direction : input;
       related_power_pin : "VDD";
       related_ground_pin : "VSS";
-      rise_capacitance : 4.0268261127635616e-05;
-      fall_capacitance : 4.078288047525602e-05;
-      capacitance : 4.052557080144582e-05;
+      rise_capacitance : 4.026826097387891e-05;
+      fall_capacitance : 4.07828805463861e-05;
+      capacitance : 4.0525570760132505e-05;
     }
     pin (Y) {
       direction : output;

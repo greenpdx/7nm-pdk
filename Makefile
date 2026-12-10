@@ -7,7 +7,7 @@ PY ?= python3
 JOBS ?= 12
 OPENROAD ?= openroad
 
-.PHONY: all tools physics parasitics models cells sizing char checks macros pdk drc rcx demo clean
+.PHONY: all tools physics parasitics models cells sizing char checks macros sram pdk drc rcx demo clean
 
 all: physics parasitics models cells char checks macros pdk drc demo
 
@@ -49,6 +49,11 @@ macros:                      ## Stage 6: the oscillators, the reset and the fuse
 	OMP_NUM_THREADS=1 MACRO_JOBS=$(JOBS) $(PY) -m macros.fuse
 	$(PY) -m macros.views
 	$(PY) -m macros.check_views
+
+sram:                        ## the memory macro in each corner: every access, timing and power, then LEF, GDS, Verilog, Liberty (needs ptm22-pdk beside this folder, or PTM22_PDK; hours; not part of all)
+	for c in $(CORNERS); do SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.dual cases JOBS=$(JOBS) || exit 1; \
+	  SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.dual char JOBS=$(JOBS) || exit 1; done
+	$(PY) -m sram.views
 
 pdk:                         ## Stage 7: pdk_$(NODE)/ with tech LEF, LEF, GDS, Liberty, SPICE, models
 	$(PY) -m pdk.package $(NODE)

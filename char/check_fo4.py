@@ -65,4 +65,4 @@ def check(lib_path, node_name="7nm"):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1], *(sys.argv[2:3] or ["7nm"]))
+    sys.exit(0 if check(sys.argv[1], *(sys.argv[2:3] or ["7nm"]))["ok"] else 1)
