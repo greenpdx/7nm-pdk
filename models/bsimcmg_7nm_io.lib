@@ -1,0 +1,14 @@
+* The 1.8 V I/O transistor of sub10 7nm, tt: BSIM-CMG's long-channel physics set to typical
+* published targets, not a fit to data (models/io_device.py). Load bsimcmg.osdi first.
+.model nmos_io_7 bsimcmg_va TYPE=1 GEOMOD=1 RDSMOD=0 CGEOMOD=0 IGCMOD=0 IGBMOD=0 GIDLMOD=0 IIMOD=0 SHMOD=0 NQSMOD=0 TFIN=1.2e-08 HFIN=3.6e-08 FPITCH=4.8e-08 EOT=3e-09 TOXP=3e-09 EPSROX=3.9 EPSRSUB=11.7 NBODY=1e+21 NSD=1e+26 RDSW=0 RSW=0 RDW=0 TNOM=25 NGATE=0 UTE=-1.3 UTL=0 AT=0 KT1=-0.17889 KT1L=0 UA1=0 UD1=0 PTWGT=0 TMEXP=0 KSATIVT=0 TSS=0 PRT=0 EMOBT=0 ATCV=0 TGIDL=0 IIT=0 UC1=0 ETAMOBT=0 TETA0=0 TETA0R=0 AT1=0 AT2=0 TMEXP2=0 UCSTE=0 PHIG=4.44208 U0=0.012087
+.model pmos_io_7 bsimcmg_va TYPE=-1 GEOMOD=1 RDSMOD=0 CGEOMOD=0 IGCMOD=0 IGBMOD=0 GIDLMOD=0 IIMOD=0 SHMOD=0 NQSMOD=0 TFIN=1.2e-08 HFIN=3.6e-08 FPITCH=4.8e-08 EOT=3e-09 TOXP=3e-09 EPSROX=3.9 EPSRSUB=11.7 NBODY=1e+21 NSD=1e+26 RDSW=0 RSW=0 RDW=0 TNOM=25 NGATE=0 UTE=-1.3 UTL=0 AT=0 KT1=-0.17889 KT1L=0 UA1=0 UD1=0 PTWGT=0 TMEXP=0 KSATIVT=0 TSS=0 PRT=0 EMOBT=0 ATCV=0 TGIDL=0 IIT=0 UC1=0 ETAMOBT=0 TETA0=0 TETA0R=0 AT1=0 AT2=0 TMEXP2=0 UCSTE=0 PHIG=4.74568 U0=0.00741736
+.subckt nfet_io_7 d g s b nfin=1 l=1.5e-07
+N1 di g si b nmos_io_7 L={l} NFIN={nfin}
+Rd d di {900 / nfin}
+Rs s si {900 / nfin}
+.ends
+.subckt pfet_io_7 d g s b nfin=1 l=1.5e-07
+N1 di g si b pmos_io_7 L={l} NFIN={nfin}
+Rd d di {900 / nfin}
+Rs s si {900 / nfin}
+.ends

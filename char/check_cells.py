@@ -16,7 +16,7 @@ import common  # noqa: E402
 
 from char import spice  # noqa: E402
 
-SLOT = 100   # ps per step
+SLOT = 250   # ps per step: the slowest cell, DLY_X4, takes 90
 EDGE = 5     # ps
 
 

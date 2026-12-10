@@ -13,6 +13,7 @@ end
 planes
   active
   gate
+  tkox
   metal1
   metal2
   metal3
@@ -26,6 +27,7 @@ end
 types
   active active
   gate gate
+  tkox tkox
   metal1 m1,metal1
   metal1 v1
  -metal1 obsm1
@@ -73,6 +75,7 @@ styles
   styletype mos
   active 2
   gate 3
+  tkox 4
   m1 20
   obsm1 20
   v1 20 32
@@ -121,6 +124,7 @@ end
 connect
   active active
   gate gate
+  tkox tkox
   allm1 allm1
   allm2 allm2
   allm3 allm3
@@ -139,6 +143,8 @@ style gdsii
   calma 1 0
  layer GATE gate
   calma 7 0
+ layer TKOX tkox
+  calma 75 0
  layer M1 allm1
   calma 19 0
  layer M1PIN
@@ -223,6 +229,8 @@ style gdsii
  calma ACTIVE 1 0
  layer gate GATE
  calma GATE 7 0
+ layer tkox TKOX
+ calma TKOX 75 0
  layer m1 M1,M1PIN,M1TXT
   labels M1
   labels M1PIN port
@@ -358,14 +366,15 @@ extract
 
  planeorder active 0
  planeorder gate 1
- planeorder metal1 2
- planeorder metal2 3
- planeorder metal3 4
- planeorder metal4 5
- planeorder metal5 6
- planeorder metal6 7
- planeorder metal7 8
- planeorder comment 9
+ planeorder tkox 2
+ planeorder metal1 3
+ planeorder metal2 4
+ planeorder metal3 5
+ planeorder metal4 6
+ planeorder metal5 7
+ planeorder metal6 8
+ planeorder metal7 9
+ planeorder comment 10
  resist allm1/metal1 2593
  contact v1 30000
  resist allm2/metal2 1842

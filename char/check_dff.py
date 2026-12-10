@@ -5,7 +5,7 @@ sampled at that edge, and must not change while CLK is low. Q drives four INV_X1
 inputs (an FO4-like load); clock-to-Q is measured at the first rising edge that
 changes Q in each direction.
 
-Usage: python3 -m char.check_dff [node]
+Usage: python3 -m char.check_dff [node] [corner]
 """
 import sys
 from pathlib import Path
@@ -18,8 +18,9 @@ from char import spice  # noqa: E402
 PATTERN = [1, 0, 1, 1, 0, 0, 1, 0]
 
 
-def check(node_name="7nm", temp=25):
-    vdd = common.node(node_name)["vdd"]
+def check(node_name="7nm", corner="tt"):
+    c = common.corner(node_name, corner)
+    vdd, temp = c["vdd"], c["temp"]
     half = vdd / 2
     period = 200e-12
     # D changes 100 ps before each rising edge (edges at 200, 400, ... ps)
@@ -31,7 +32,7 @@ def check(node_name="7nm", temp=25):
     for i in range(len(PATTERN) + 1):
         t = (i + 1) * period
         clk += [f"{t:.4g} 0", f"{t + 3e-12:.4g} {vdd}", f"{t + 100e-12:.4g} {vdd}", f"{t + 103e-12:.4g} 0"]
-    lines = [f".option temp={temp}", f".include {spice.models(node_name)}", f".include {spice.cells(node_name)}",
+    lines = [f".option temp={temp}", f".include {spice.models(node_name, corner)}", f".include {spice.cells(node_name)}",
              f"VDD vdd 0 {vdd}", f"VD d 0 PWL({' '.join(pts)})", f"VC clk 0 PWL({' '.join(clk)})",
              "X1 clk d q vdd 0 DFF_X1"]
     lines += [f"XL{i} q y{i} vdd 0 INV_X1" for i in range(4)]
@@ -53,4 +54,4 @@ def check(node_name="7nm", temp=25):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1] if len(sys.argv) > 1 else "7nm")
+    check(*sys.argv[1:3])

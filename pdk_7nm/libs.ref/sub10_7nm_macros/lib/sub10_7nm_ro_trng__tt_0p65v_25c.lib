@@ -1,0 +1,61 @@
+/* sub10_7nm_ro_trng: two ring oscillators that run free of each other, for a sampler to take random bits from.
+   sub10 7nm, a predictive process that no fab makes. RO0 11.24 GHz, RO1 7.62 GHz.
+   From the macro's simulation (macros/); no layout stands behind the area. */
+library (sub10_7nm_ro_trng__tt_0p65v_25c) {
+  delay_model : table_lookup ;
+  technology (cmos) ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  pulling_resistance_unit : "1kohm" ;
+  leakage_power_unit : "1nW" ;
+  capacitive_load_unit (1, pf) ;
+  nom_process : 1 ;
+  nom_voltage : 0.65 ;
+  nom_temperature : 25 ;
+  voltage_map (VDD, 0.65) ;
+  voltage_map (VSS, 0) ;
+  input_threshold_pct_rise : 50 ;
+  input_threshold_pct_fall : 50 ;
+  output_threshold_pct_rise : 50 ;
+  output_threshold_pct_fall : 50 ;
+  slew_lower_threshold_pct_rise : 20 ;
+  slew_lower_threshold_pct_fall : 20 ;
+  slew_upper_threshold_pct_rise : 80 ;
+  slew_upper_threshold_pct_fall : 80 ;
+  slew_derate_from_library : 1 ;
+  operating_conditions (tt_0p65v_25c) {
+    process : 1 ;
+    voltage : 0.65 ;
+    temperature : 25 ;
+    tree_type : balanced_tree ;
+  }
+  default_operating_conditions : tt_0p65v_25c ;
+  cell (sub10_7nm_ro_trng) {
+    area : 0.837 ;
+    interface_timing : true ;
+    dont_use : true ;
+    dont_touch : true ;
+    cell_leakage_power : 1.2725 ;
+    pg_pin (VDD) { voltage_name : VDD ; pg_type : primary_power ; }
+    pg_pin (VSS) { voltage_name : VSS ; pg_type : primary_ground ; }
+    pin (EN) {
+      direction : input ;
+      capacitance : 0.000081 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+    }
+    pin (RO0) {
+      direction : output ;
+      max_capacitance : 0.001297 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+    }
+    pin (RO1) {
+      direction : output ;
+      max_capacitance : 0.001297 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+    }
+  }
+}

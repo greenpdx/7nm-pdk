@@ -8,7 +8,9 @@ lctime applies an input slew as a 0-100 % ramp, so the 20-80 % slew is 0.6x what
 is given: it is given slews / 0.6 and the indices are written back (`finish`).
 lctime's ngspice gets the OSDI model from a .spiceinit in the folder it runs in.
 
-Usage: python3 -m char.characterize [node] [--cells INV_X1 ...] [--temp 25] [--jobs N]
+A corner (assumptions.yaml) sets the models, the supply and the temperature.
+
+Usage: python3 -m char.characterize [node] [--cells INV_X1 ...] [--corner tt] [--jobs N]
 """
 import argparse
 import json
@@ -56,8 +58,8 @@ def numbers(values):
     return ", ".join(f"{v:.6g}" for v in values)
 
 
-def library_name(node_name, corner, temp, vdd):
-    return f"sub10_{node_name}_{corner}_{str(f'{vdd:.2f}').replace('.', 'p')}v_{temp}c"
+def library_name(node_name, corner):
+    return f"sub10_{node_name}_{common.corner_tag(node_name, corner)}"
 
 
 def template(name, nd, temp, loads, slews, clocks, area):
@@ -158,7 +160,7 @@ def template(name, nd, temp, loads, slews, clocks, area):
     return head + "\n".join(body) + "\n}\n"
 
 
-def leakage(node_name, cell, temp):
+def leakage(node_name, cell, corner="tt"):
     """Leakage power (nW) for every input state (and, for the flop and latch, stored state).
 
     Combinational cells: ngspice operating points. The flop: a transient that first
@@ -167,11 +169,11 @@ def leakage(node_name, cell, temp):
     input is held inactive. The latch: q stored while GATE is high, then GATE and D
     set; with GATE high Q = D.
     """
-    nd = common.node(node_name)
-    vdd = nd["vdd"]
+    c = common.corner(node_name, corner)
+    vdd, temp = c["vdd"], c["temp"]
     f = FUNCTIONS[cell]
     inputs = f["inputs"]
-    head = [f".option temp={temp}", f".include {spice.models(node_name)}", f".include {spice.cells(node_name)}",
+    head = [f".option temp={temp}", f".include {spice.models(node_name, corner)}", f".include {spice.cells(node_name)}",
             f"VDD vdd 0 {vdd}"]
     ports = " ".join({"VDD": "vdd", "VSS": "0"}.get(p, f"in_{p}" if p in inputs else f"out_{p}")
                      for p in spice.ports(node_name)[cell])
@@ -196,6 +198,12 @@ def leakage(node_name, cell, temp):
             bits = {p: (state >> i) & 1 for i, p in enumerate(inputs)}
             lines = head + [f"V{p} in_{p} 0 {vdd * b}" for p, b in bits.items()] + [f"X1 {ports} {cell}"]
             m, log = spice.run("\n".join(lines), "op\nlet ileak = -i(vdd)\nprint ileak")
+            if "ileak" not in m or "source stepping failed" in log:
+                # no operating point (cold, long series stacks): the supply raised in 1 ns and
+                # held 1 ms, far longer than any node between off devices takes to settle
+                lines[len(head) - 1] = f"VDD vdd 0 PWL(0 0 1n {vdd})"
+                m, log = spice.run("\n".join(lines), "tran 10u 1m uic\nmeas tran iavg avg i(vdd) from=0.9m to=1m\n"
+                                                      "let ileak = -iavg\nprint ileak")
             when = " & ".join(p if b else f"!{p}" for p, b in bits.items())
             out[when] = m["ileak"] * vdd * 1e9
         return out
@@ -263,13 +271,20 @@ def finish(text, slews, clocks):
     return re.sub(r'(index_\d \(\s*\\?\s*)"([^"]+)"', index, text)
 
 
-def run_cell(cell, base, work, nd, node_name, loads, slews, clocks, step, period):
+def run_cell(cell, base, work, nd, node_name, loads, slews, clocks, step, period, corner="tt"):
     work.mkdir(parents=True, exist_ok=True)
     (work / ".spiceinit").write_text(f"osdi {spice.OSDI}\n")
     out = work / f"{cell}.lib"
     out.unlink(missing_ok=True)
+    # the models behind the same shunt as every other deck (char/spice.py): without it ngspice finds
+    # no operating point for four devices in series at -40 C, and lctime measures nothing
+    # Cold, the delay cells' eight devices in series need more: 1e10 ohm, 70 pA a node, against switching
+    # currents of microamps. Timing only; leakage is measured apart (below), with the weak shunt.
+    cold = common.corner(node_name, corner)["temp"] < 0
+    models = work / "models.inc"
+    models.write_text(f"{'.option rshunt=1e10' if cold else spice.SHUNT}\n.include {spice.models(node_name, corner)}\n")
     cmd = [sys.executable, str(HERE / "lctime_run.py"), "--liberty", str(base), "--cell", cell,
-           "--spice", str(spice.cells(node_name)), "--include", str(spice.models(node_name)),
+           "--spice", str(spice.cells(node_name)), "--include", str(models),
            "--output-loads", numbers(loads), "--slew-times", numbers(s * RAMP for s in slews),
            "--time-step", f"{step:.4g}", "--workingdir", str(work), "--output", str(out)]
     if FUNCTIONS[cell].get("sequential"):
@@ -281,20 +296,22 @@ def run_cell(cell, base, work, nd, node_name, loads, slews, clocks, step, period
     return cell, out if out.exists() else None, time.time() - start
 
 
-def characterize(node_name, cells=None, temp=25, corner="tt", jobs=4):
+def characterize(node_name, cells=None, corner="tt", jobs=4):
     """lctime on `cells` (None: every timed cell; []: none, merge only), then the
     library merged from every cell timed so far, this run or before."""
-    nd = common.node(node_name)
+    c = common.corner(node_name, corner)
+    temp = c["temp"]
+    nd = {**common.node(node_name), "vdd": c["vdd"]}
     load(node_name)
     cells = timed() if cells is None else cells
     layout = json.loads((common.ROOT / "cells" / node_name / "layout.json").read_text())
     # every cell in the template, so a run of some cells and the merge agree on the base
     area = {c: layout[c]["area_um2"] for c in FUNCTIONS if c in layout}
-    name = library_name(node_name, corner, temp, nd["vdd"])
+    name = library_name(node_name, corner)
     build = HERE / "build" / name
     build.mkdir(parents=True, exist_ok=True)
     with common.timed("characterization", node_name, f"fo4_reference_{corner}_{temp}C") as note:
-        ref = spice.fo4(node_name, temp=temp)
+        ref = spice.fo4(node_name, corner=corner)
         note["note"] = f"FO4 {ref['delay_s'] * 1e12:.2f} ps, Cin {ref['cin_f'] * 1e18:.1f} aF"
     loads = [ref["cin_f"] * k * 1e12 for k in LOAD_STEPS]          # pF
     slews = [ref["slew_s"] * k * 1e9 for k in SLEW_STEPS]          # ns
@@ -306,8 +323,8 @@ def characterize(node_name, cells=None, temp=25, corner="tt", jobs=4):
     (build / "grid.json").write_text(json.dumps({"loads_pf": loads, "slews_ns": slews, "clock_slews_ns": clocks,
                                                  "time_step_s": step, "min_period_s": period, "fo4": ref}, indent=1))
     with ThreadPoolExecutor(jobs) as pool:
-        futures = [pool.submit(run_cell, c, base, build / "work" / c, nd, node_name, loads, slews, clocks, step,
-                               period) for c in cells]
+        futures = [pool.submit(run_cell, cell, base, build / "work" / cell, nd, node_name, loads, slews, clocks, step,
+                               period, corner) for cell in cells]
         for f in futures:
             cell, lib, seconds = f.result()
             common.log("characterization", node_name, f"lctime_{cell}_{corner}_{temp}C", seconds, 0, 0,
@@ -332,7 +349,7 @@ def characterize(node_name, cells=None, temp=25, corner="tt", jobs=4):
     leaky = [c for c, f in FUNCTIONS.items() if f["kind"] != "physical" and re.search(rf"cell \({c}\) ", text)]
     with common.timed("characterization", node_name, f"leakage_{corner}_{temp}C") as note:
         with ThreadPoolExecutor(jobs) as pool:
-            leaks = list(pool.map(lambda c: leakage(node_name, c, temp), leaky))
+            leaks = list(pool.map(lambda cell: leakage(node_name, cell, corner), leaky))
         for cell, leak in zip(leaky, leaks):
             text = add_leakage(text, cell, leak)
         note["note"] = f"{len(leaky)} cells, every input state"
@@ -345,10 +362,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("node", nargs="?", default="7nm")
     p.add_argument("--cells", nargs="*", default=None, help="default: every timed cell; none given: merge only")
-    p.add_argument("--temp", type=int, default=25)
+    p.add_argument("--corner", default="tt")
     p.add_argument("--jobs", type=int, default=4)
     a = p.parse_args()
-    characterize(a.node, a.cells, a.temp, jobs=a.jobs)
+    characterize(a.node, a.cells, a.corner, jobs=a.jobs)
 
 
 if __name__ == "__main__":

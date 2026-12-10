@@ -141,7 +141,7 @@ def layer_map(node_name):
     return "\n".join(lines) + "\n"
 
 
-COLOURS = {"ACTIVE": "#00cc66", "GATE": "#ff0000", "M1": "#0000ff", "V1": "#3333cc", "M2": "#ff00ff",
+COLOURS = {"TKOX": "#cc9900", "ACTIVE": "#00cc66", "GATE": "#ff0000", "M1": "#0000ff", "V1": "#3333cc", "M2": "#ff00ff",
            "V2": "#993399", "M3": "#00cccc", "V3": "#339999", "M4": "#ffcc00", "V4": "#cc9900",
            "M5": "#9966ff", "V5": "#6633cc", "M6": "#ff6600", "V6": "#cc3300", "M7": "#66cc00",
            "BOUNDARY": "#999999"}
@@ -383,7 +383,7 @@ def librelane(node_name):
         f'set ::env(CELL_SPICE_MODELS) [glob "{ref}/spice/*.spice"]',
         f"set ::env(LIB) [dict create {lib_dict}]",
         f'set ::env(STA_CORNERS) "{" ".join(f"nom_{t}" for t in tags)}"',
-        f'set ::env(DEFAULT_CORNER) "nom_{tags[0]}"',
+        f'set ::env(DEFAULT_CORNER) "nom_{next((t for t in tags if t.startswith("tt_")), tags[0])}"',
         'set ::env(TIMING_VIOLATION_CORNERS) "*"',
         "set ::env(MAX_FANOUT_CONSTRAINT) 10", "set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.004",
         "set ::env(CLOCK_TRANSITION_CONSTRAINT) 0.02", "set ::env(TIME_DERATING_CONSTRAINT) 5",
@@ -502,7 +502,8 @@ def package(node_name):
         old.unlink()
     for liberty in (common.ROOT / "char" / "liberty").glob(f"sub10_{node_name}_*.lib"):
         shutil.copy(liberty, ref / "lib" / liberty.name)
-    shutil.copy(common.ROOT / "models" / f"bsimcmg_{node_name}.lib", tech / "ngspice" / f"bsimcmg_{node_name}.lib")
+    for models in (common.ROOT / "models").glob(f"bsimcmg_{node_name}*.lib"):      # tt, and each corner's
+        shutil.copy(models, tech / "ngspice" / models.name)
     tech_files(node_name, root)
     return root
 

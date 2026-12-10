@@ -103,3 +103,46 @@ when,stage,node,item,wall_s,cpu_s,peak_mb,note
 2026-12-06T07:56:02,characterization,7nm,fo4_reference_tt_25C,10.31,42.65,130,"FO4 3.10 ps, Cin 58.8 aF"
 2026-12-06T16:15:12,characterization,7nm,lctime_DFFR_X1_tt_25C,29950.00,0.00,0,ok
 2026-12-06T16:15:20,characterization,7nm,leakage_tt_25C,8.08,41.85,210,"45 cells, every input state"
+2026-12-10T02:00:21,physics,7nm,negf_nmos_100C,52.03,421.83,188,"378 bias points, 14 lines on 10 processes; 0 not converged; mean 4.9 iterations"
+2026-12-10T02:00:21,physics,7nm,negf_nmos_-40C,52.34,410.86,168,"378 bias points, 14 lines on 10 processes; 0 not converged; mean 5.9 iterations"
+2026-12-10T02:01:27,physics,7nm,negf_pmos_100C,66.14,488.69,217,"378 bias points, 14 lines on 10 processes; 0 not converged; mean 6.5 iterations"
+2026-12-10T02:01:43,physics,7nm,negf_pmos_-40C,82.19,660.93,184,"378 bias points, 14 lines on 10 processes; 0 not converged; mean 8.0 iterations"
+2026-12-10T02:02:30,fitting,7nm,temperature_nmos,4.54,11.31,80,"rms log10 error 0.129 with no coefficients, 0.058 fitted"
+2026-12-10T02:02:35,fitting,7nm,temperature_pmos,4.74,12.12,80,"rms log10 error 0.352 with no coefficients, 0.053 fitted"
+2026-12-10T02:04:41,characterization,7nm,fo4_reference_ss_100C,10.61,41.45,131,"FO4 4.26 ps, Cin 53.6 aF"
+2026-12-10T02:04:44,characterization,7nm,fo4_reference_ff_-40C,13.22,50.83,130,"FO4 2.53 ps, Cin 64.5 aF"
+2026-12-10T02:04:55,characterization,7nm,lctime_INV_X1_ss_100C,13.88,0.00,0,ok
+2026-12-10T02:05:03,characterization,7nm,lctime_INV_X1_ff_-40C,18.70,0.00,0,ok
+2026-12-10T02:08:30,characterization,7nm,lctime_NAND4_X1_ss_100C,228.84,0.00,0,ok
+2026-12-10T02:10:25,characterization,7nm,lctime_NAND4_X1_ff_-40C,340.89,0.00,0,ok
+2026-12-10T04:54:38,characterization,7nm,fo4_reference_ss_100C,13.94,41.47,129,"FO4 4.26 ps, Cin 53.6 aF"
+2026-12-10T04:54:38,characterization,7nm,fo4_reference_tt_25C,14.03,41.62,129,"FO4 3.10 ps, Cin 58.8 aF"
+2026-12-10T04:54:41,characterization,7nm,fo4_reference_ff_-40C,17.00,49.73,129,"FO4 2.53 ps, Cin 64.5 aF"
+2026-12-10T04:54:43,characterization,7nm,lctime_DLY_X1_ff_-40C,2.75,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T04:54:46,characterization,7nm,lctime_DLY_X2_ff_-40C,5.67,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T04:54:51,characterization,7nm,lctime_DLY_X4_ff_-40C,10.58,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T04:55:09,characterization,7nm,lctime_DLY_X1_ss_100C,31.02,0.00,0,ok
+2026-12-10T04:55:17,characterization,7nm,lctime_DLY_X1_tt_25C,38.90,0.00,0,ok
+2026-12-10T04:55:33,characterization,7nm,lctime_DLY_X2_ss_100C,55.89,0.00,0,ok
+2026-12-10T04:55:51,characterization,7nm,lctime_DLY_X2_tt_25C,73.22,0.00,0,ok
+2026-12-10T04:56:52,characterization,7nm,lctime_DLY_X4_ss_100C,134.66,0.00,0,ok
+2026-12-10T04:57:04,characterization,7nm,leakage_ss_100C,11.16,44.85,191,"48 cells, every input state"
+2026-12-10T04:57:11,characterization,7nm,lctime_DLY_X4_tt_25C,153.30,0.00,0,ok
+2026-12-10T04:57:22,characterization,7nm,leakage_tt_25C,10.35,48.51,191,"48 cells, every input state"
+2026-12-10T04:58:55,characterization,7nm,leakage_ff_-40C,243.69,1090.68,190,"48 cells, every input state"
+2026-12-10T06:11:59,characterization,7nm,fo4_reference_ff_-40C,12.08,12.08,131,"FO4 2.53 ps, Cin 64.5 aF"
+2026-12-10T06:14:48,characterization,7nm,lctime_AOI221_X1_ff_-40C,169.31,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:14:48,characterization,7nm,lctime_NOR4_X1_ff_-40C,129.88,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:14:48,characterization,7nm,lctime_OR4_X1_ff_-40C,136.74,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:14:48,characterization,7nm,lctime_DLY_X1_ff_-40C,3.32,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:14:48,characterization,7nm,lctime_DLY_X2_ff_-40C,1.37,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:14:48,characterization,7nm,lctime_DLY_X4_ff_-40C,5.13,0.00,0,failed: see char/build/.../lctime.log
+2026-12-10T06:17:12,characterization,7nm,leakage_ff_-40C,143.61,227.79,190,"48 cells, every input state"
+2026-12-10T06:17:36,characterization,7nm,fo4_reference_ff_-40C,12.05,12.05,131,"FO4 2.53 ps, Cin 64.5 aF"
+2026-12-10T06:36:42,characterization,7nm,lctime_AOI221_X1_ff_-40C,1145.77,0.00,0,ok
+2026-12-10T06:36:42,characterization,7nm,lctime_NOR4_X1_ff_-40C,345.41,0.00,0,ok
+2026-12-10T06:36:42,characterization,7nm,lctime_OR4_X1_ff_-40C,352.37,0.00,0,ok
+2026-12-10T06:36:42,characterization,7nm,lctime_DLY_X1_ff_-40C,46.48,0.00,0,ok
+2026-12-10T06:36:42,characterization,7nm,lctime_DLY_X2_ff_-40C,77.42,0.00,0,ok
+2026-12-10T06:36:42,characterization,7nm,lctime_DLY_X4_ff_-40C,150.18,0.00,0,ok
+2026-12-10T06:39:29,characterization,7nm,leakage_ff_-40C,166.03,258.50,198,"48 cells, every input state"

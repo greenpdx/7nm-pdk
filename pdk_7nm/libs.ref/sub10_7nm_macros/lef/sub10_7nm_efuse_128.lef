@@ -1,0 +1,133 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO sub10_7nm_efuse_128
+  CLASS BLOCK ;
+  FOREIGN sub10_7nm_efuse_128 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 31.844 BY 31.914 ;
+  SYMMETRY X Y ;
+  PIN CLK
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER M2 ;
+        RECT 0.1615 0 0.1805 0.108 ;
+    END
+  END CLK
+  PIN ADDR[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.3135 0 0.3325 0.108 ;
+    END
+  END ADDR[0]
+  PIN ADDR[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.4655 0 0.4845 0.108 ;
+    END
+  END ADDR[1]
+  PIN ADDR[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.6175 0 0.6365 0.108 ;
+    END
+  END ADDR[2]
+  PIN ADDR[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.7695 0 0.7885 0.108 ;
+    END
+  END ADDR[3]
+  PIN ADDR[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.9215 0 0.9405 0.108 ;
+    END
+  END ADDR[4]
+  PIN ADDR[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.0735 0 1.0925 0.108 ;
+    END
+  END ADDR[5]
+  PIN ADDR[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.2255 0 1.2445 0.108 ;
+    END
+  END ADDR[6]
+  PIN SENSE
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.3775 0 1.3965 0.108 ;
+    END
+  END SENSE
+  PIN PROG
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.5295 0 1.5485 0.108 ;
+    END
+  END PROG
+  PIN BIT
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.1615 31.806 0.1805 31.914 ;
+    END
+  END BIT
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 0.135 31.79 0.189 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 31.725 31.79 31.779 ;
+    END
+  END VDD
+  PIN VQPS
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 15.849 31.79 16.065 ;
+    END
+  END VQPS
+  OBS
+    LAYER M1 ;
+      RECT 0 0.189 31.844 31.725 ;
+    LAYER M2 ;
+      RECT 0 0.189 31.844 31.725 ;
+    LAYER M3 ;
+      RECT 0 0.189 31.844 31.725 ;
+  END
+END sub10_7nm_efuse_128
+
+END LIBRARY

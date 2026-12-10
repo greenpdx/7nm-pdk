@@ -1,0 +1,94 @@
+{
+ "sub10_7nm_ro_ref": {
+  "width_um": 2.318,
+  "height_um": 2.268,
+  "area_um2": 5.257224,
+  "cells": {
+   "NAND2_X1": 1,
+   "DLY_X4": 5,
+   "DLY_X2": 1,
+   "DFFR_X1": 10,
+   "INV_X1": 10,
+   "BUF_X2": 1
+  },
+  "devices": 664,
+  "corners": [
+   "tt"
+  ],
+  "about": "a ring oscillator and a divider by 1024: a reference clock near 1 MHz"
+ },
+ "sub10_7nm_ro_trng": {
+  "width_um": 0.646,
+  "height_um": 1.296,
+  "area_um2": 0.837216,
+  "cells": {
+   "NAND2_X1": 2,
+   "DLY_X1": 5,
+   "BUF_X2": 2
+  },
+  "devices": 116,
+  "corners": [
+   "tt",
+   "ss",
+   "ff"
+  ],
+  "about": "two ring oscillators that run free of each other, for a sampler to take random bits from"
+ },
+ "sub10_7nm_dco": {
+  "width_um": 3.42,
+  "height_um": 3.24,
+  "area_um2": 11.0808,
+  "cells": {
+   "NAND2_X1": 1,
+   "BUF_X1": 188,
+   "MUX2_X1": 7,
+   "DFFR_X1": 13,
+   "INV_X1": 6,
+   "BUF_X4": 1
+  },
+  "devices": 1194,
+  "corners": [
+   "tt"
+  ],
+  "about": "a ring oscillator whose speed CODE sets, and a divider by 32"
+ },
+ "sub10_7nm_por": {
+  "width_um": 3.002,
+  "height_um": 3.078,
+  "area_um2": 9.240156,
+  "cells": {
+   "AND2_X1": 1,
+   "NAND2_X1": 1,
+   "DLY_X4": 5,
+   "DLY_X2": 1,
+   "DFFR_X1": 22,
+   "INV_X1": 22,
+   "BUF_X2": 1
+  },
+  "devices": 1006,
+  "corners": [
+   "tt",
+   "ss",
+   "ff"
+  ],
+  "about": "power-on reset: POR_N rises once the supply has been above the level for the hold time, and falls when it sags"
+ },
+ "sub10_7nm_efuse_128": {
+  "width_um": 31.844,
+  "height_um": 31.914,
+  "area_um2": 1016.269416,
+  "cells": {
+   "DFF_X1": 11,
+   "NAND3_X1": 128,
+   "NOR2_X1": 128,
+   "INV_X1": 149,
+   "BUF_X2": 8,
+   "NAND2_X1": 8
+  },
+  "devices": 1884,
+  "corners": [
+   "tt"
+  ],
+  "about": "128 electrical fuses, read one bit at a time, programmed one bit at a time from the VQPS supply"
+ }
+}

@@ -154,7 +154,9 @@ def build(node_name, names=None, sizing=None, out_path=None):
             f".model ndiode_{tag} d (is=1e-18 n=1.0)"]
     out_path = out_path or HERE / node_name / "cells.spice"
     out_path.parent.mkdir(exist_ok=True)
-    out_path.write_text("\n".join(head) + "\n\n" + "\n".join(c.text() for c in cells.values()))
+    fresh = out_path.with_suffix(".new")              # replaced in one step: a run may be reading it
+    fresh.write_text("\n".join(head) + "\n\n" + "\n".join(c.text() for c in cells.values()))
+    fresh.replace(out_path)
     if names is None and out_path == HERE / node_name / "cells.spice":
         table = {s.name: {"ptm22": s.ptm22, "kind": s.kind, "inputs": s.inputs, "outputs": s.outputs,
                           "function": s.function, "devices": sum(1 for line in cells[s.name].lines

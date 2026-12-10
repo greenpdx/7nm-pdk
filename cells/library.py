@@ -19,6 +19,7 @@ Names: <FUNCTION>_X<drive>, ptm22's name in `ptm22`.
 import math
 
 SHUNT = 1e13           # ohm, from each stack-internal node to VSS (see Gen.network)
+SLOW_DEPTH = 4        # devices in series in a delay cell's slow inverter
 MAX_WIDTH = 4.0       # x the unit sheet width: 48 nm at 7 nm, under half the cell less an M1 pitch
 
 
@@ -107,6 +108,18 @@ def generic(base):
             self.stages += 1
             self.tgates += 1
             super().tgate(a, b, n_gate, p_gate)
+
+        def slow(self, a, y, depth=SLOW_DEPTH):
+            """A slow inverter: `depth` unit devices in series each way, all on the one input,
+            so a quarter of the current into as many gates again at the next one."""
+            self.stages += 1
+            for kind, rail in (("pmos", "VDD"), ("nmos", "VSS")):
+                mids = [self.node() for _ in range(depth - 1)]
+                self.inner.update(mids)
+                self.lines += [f"Rsh_{m} {m} VSS {SHUNT:g}" for m in mids]
+                nodes = [y, *mids, rail]
+                for i in range(depth):
+                    self.device(kind, nodes[i], a, nodes[i + 1], 1.0, contact_d=i == 0, contact_s=i == depth - 1)
 
     return Gen
 
@@ -208,6 +221,19 @@ def specs():
         c.inv("sn", "SUM")
     add("FA_X1", "fa_1", ["A", "B", "CIN"], ["COUT", "SUM"],
         {"SUM": "(A + B + CIN) % 2 == 1", "COUT": "(A + B + CIN) >= 2"}, build=fa)
+
+    def delay(c, pairs):
+        """A delay cell: `pairs` pairs of slow inverters, then two plain ones that square
+        the edge and drive the output. The number after X is the delay, in units of
+        DLY_X1's slow part, not a drive: every DLY drives as INV_X1 does."""
+        at = "A"
+        for i in range(2 * pairs):
+            c.slow(at, f"d{i + 1}")
+            at = f"d{i + 1}"
+        c.inv(at, "xn")
+        c.inv("xn", "X")
+    for x in (1, 2, 4):
+        add(f"DLY_X{x}", f"dlygate4sd{min(x, 3)}_1", ["A"], ["X"], {"X": "A"}, build=lambda c, x=x: delay(c, x))
 
     def tie(c, hi):
         if hi:
