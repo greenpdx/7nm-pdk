@@ -1,0 +1,61 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO sub10_7nm_ro_trng
+  CLASS BLOCK ;
+  FOREIGN sub10_7nm_ro_trng 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 0.646 BY 1.296 ;
+  SYMMETRY X Y ;
+  PIN EN
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.1615 0 0.1805 0.108 ;
+    END
+  END EN
+  PIN RO0
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.1615 1.188 0.1805 1.296 ;
+    END
+  END RO0
+  PIN RO1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.3135 1.188 0.3325 1.296 ;
+    END
+  END RO1
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 0.135 0.592 0.189 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 1.107 0.592 1.161 ;
+    END
+  END VDD
+  OBS
+    LAYER M1 ;
+      RECT 0 0.189 0.646 1.107 ;
+    LAYER M2 ;
+      RECT 0 0.189 0.646 1.107 ;
+    LAYER M3 ;
+      RECT 0 0.189 0.646 1.107 ;
+  END
+END sub10_7nm_ro_trng
+
+END LIBRARY

@@ -26,6 +26,25 @@ def node(name):
             "name": name}
 
 
+def corner(node_name, name="tt"):
+    """A corner of a node: its supply (V), temperature (C), threshold shift (V) and mobility factor."""
+    c = assumptions()["corners"][name]
+    return {"name": name, "vdd": round(node(node_name)["vdd"] * c["vdd_scale"], 4), "temp": c["temperature"],
+            "dvth": c["dvth"], "mobility": c["mobility"]}
+
+
+def corners():
+    return list(assumptions()["corners"])
+
+
+def corner_tag(node_name, name="tt"):
+    """tt_0p65v_25c, ss_0p585v_100c, ff_0p715v_n40c: as the Liberty files are named."""
+    c = corner(node_name, name)
+    volts = f"{c['vdd']:.3f}".rstrip("0").replace(".", "p")
+    temp = f"n{-c['temp']}" if c["temp"] < 0 else f"{c['temp']}"
+    return f"{name}_{volts}v_{temp}c"
+
+
 def _cpu():
     me = resource.getrusage(resource.RUSAGE_SELF)
     kids = resource.getrusage(resource.RUSAGE_CHILDREN)

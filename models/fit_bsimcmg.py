@@ -183,22 +183,35 @@ def fit(node_name="7nm", temp=25):
 
 
 def write_card(node_name, kind, params):
+    """The typical model, and each corner's: the same card with the threshold shifted
+    (DVTSHIFT, added to both devices' threshold magnitude) and the mobility scaled.
+    Every file has the same model and device names, so a netlist takes a corner by
+    the file it includes: bsimcmg_<node>.lib is tt, bsimcmg_<node>_ss.lib is ss."""
     out = HERE / f"bsimcmg_{node_name}.lib"
     cards = json.loads(out.with_suffix(".json").read_text()) if out.with_suffix(".json").exists() else {}
     cards[kind] = dict(params)              # L stays here for the wrapper; card() leaves it off the model
     out.with_suffix(".json").write_text(json.dumps(cards, indent=1))
-    lines = [f"* BSIM-CMG 111 fit to ballistic NEGF, {node_name}. Exploration only, not a real process.",
-             "* Intrinsic devices: add source/drain resistance and fringe capacitance from the cell netlists."]
     tag = node_name.replace("nm", "")
-    for k, p in cards.items():
-        lines.append(card(f"{k}_{tag}", p))
-    # Cells use these wrappers (X instances), which tools that don't know the OSDI
-    # 'N' element (lctime's netlist reader) can still read.
-    for k in cards:
-        f = "nfet" if k == "nmos" else "pfet"
-        lines += [f".subckt {f}_{tag} d g s b nfin=1 l={cards[k]['L']:.4g}",
-                  f"N1 d g s b {k}_{tag} L={{l}} NFIN={{nfin}}", ".ends"]
-    out.write_text("\n".join(lines) + "\n")
+    for name in common.corners():
+        c = common.corner(node_name, name)
+        lines = [f"* BSIM-CMG 111 fit to ballistic NEGF, {node_name}, {name}. Exploration only, not a real process.",
+                 "* Intrinsic devices: add source/drain resistance and fringe capacitance from the cell netlists."]
+        if name != "tt":
+            lines.append(f"* {name}: thresholds {c['dvth'] * 1e3:+.0f} mV, mobility x {c['mobility']:g}; "
+                         f"for {c['vdd']:g} V and {c['temp']} C (assumptions.yaml).")
+        for k, p in cards.items():
+            q = dict(p)
+            if name != "tt":
+                q.update(DVTSHIFT=c["dvth"], U0=p["U0"] * c["mobility"])
+            lines.append(card(f"{k}_{tag}", q))
+        # Cells use these wrappers (X instances), which tools that don't know the OSDI
+        # 'N' element (lctime's netlist reader) can still read.
+        for k in cards:
+            f = "nfet" if k == "nmos" else "pfet"
+            lines += [f".subckt {f}_{tag} d g s b nfin=1 l={cards[k]['L']:.4g}",
+                      f"N1 d g s b {k}_{tag} L={{l}} NFIN={{nfin}}", ".ends"]
+        path = out if name == "tt" else out.with_name(f"bsimcmg_{node_name}_{name}.lib")
+        path.write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

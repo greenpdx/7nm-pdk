@@ -643,6 +643,48 @@
   },
   "devices": 28
  },
+ "DLY_X1": {
+  "ptm22": "dlygate4sd1_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 20
+ },
+ "DLY_X2": {
+  "ptm22": "dlygate4sd2_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 36
+ },
+ "DLY_X4": {
+  "ptm22": "dlygate4sd3_1",
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 68
+ },
  "TIEHI_X1": {
   "ptm22": "tiehi_1",
   "kind": "comb",

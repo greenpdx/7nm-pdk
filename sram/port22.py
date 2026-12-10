@@ -31,13 +31,21 @@ NODE = "7nm"
 TAG = NODE.replace("nm", "")
 PAR = json.loads((ROOT / "parasitics" / f"{NODE}.json").read_text())
 OSDI = ROOT / "models" / "osdi" / "bsimcmg.osdi"
-MODELS = ROOT / "models" / f"bsimcmg_{NODE}.lib"
+sys.path.insert(0, str(ROOT))
+import common  # noqa: E402
+
+# The corner (assumptions.yaml, corners): tt unless SRAM_CORNER names another. Its transistors are
+# its model file's; its supply and temperature are set in use().
+CORNER = os.environ.get("SRAM_CORNER", "tt")
+_C = common.corner(NODE, CORNER)
+MODELS = ROOT / "models" / (f"bsimcmg_{NODE}.lib" if CORNER == "tt" else f"bsimcmg_{NODE}_{CORNER}.lib")
+SLOWER = {"tt": 1.0, "ss": 1.5, "ff": 1.0}[CORNER]      # the benches' clocks and windows against tt's
 
 SHEETS = 3
 SHEET_W, SHEET_T, GATE_L = 12.0, 4.0, 7.0   # nm (assumptions.yaml)
 W0 = 135.0      # nm of 22 nm gate width that one sheet width here stands for (the 6T pull-down)
-VDD = 0.65
-VDDA = 0.65     # the array's supply
+VDD = _C["vdd"]
+VDDA = _C["vdd"]     # the array's supply
 # Threshold mismatch, sigma = AVT / sqrt(Weff Lg) with Weff the sheets' perimeter.
 # Undoped gate-all-around channels are reported at 0.6 to 0.9 mV um; 0.75 is taken.
 AVT_MV_UM = 0.75
@@ -90,7 +98,7 @@ def device(m):
     ])
 
 
-HEAD = "\n".join([
+HEAD = "\n".join(([".option rshunt=1e10"] if _C["temp"] < 0 else []) + [     # cold: see char/spice.py
     f".include {MODELS}",
     f".subckt nfet_{TAG}v d g s b nfin=1 dv=0",
     f"N1 d g s b nmos_{TAG} L={GATE_L}e-09 NFIN={{nfin}} DELVTRAND={{dv}}",
@@ -116,14 +124,20 @@ def run(args, *a, **kw):
     """subprocess.run, with an ngspice deck rewritten first."""
     if isinstance(args, (list, tuple)) and args and Path(str(args[0])).name == "ngspice":
         deck = Path(args[-1])
-        deck.write_text(convert(deck.read_text()))
+        text = convert(deck.read_text())
+        if _C["temp"] < 0:      # cold, ngspice finds no starting point with the tools' own shunt (see char/spice.py)
+            text = text.replace("option rshunt=1e12", "option rshunt=" + os.environ.get("SRAM_SHUNT", "1e9"))
+        deck.write_text(text)
         (deck.parent / ".spiceinit").write_text(f"osdi {OSDI}\n")
         kw.setdefault("cwd", str(deck.parent))
         if os.environ.get("SRAM7_KEEP"):
             Path(os.environ["SRAM7_KEEP"]).write_text(deck.read_text())
         done = _real_run(args, *a, **kw)
         said = (done.stdout or "") + (done.stderr or "") if kw.get("capture_output") else ""
-        if "simulation(s) aborted" in said or "Timestep too small" in said:
+        end = re.search(r"^tran \S+ ([0-9.eE+-]+)p", text, re.M)
+        at = re.search(r"Timestep too small; time = ([0-9.eE+-]+)", said)
+        whole = bool(end and at and float(at.group(1)) >= float(end.group(1)) * 1e-12 * (1 - 1e-9))   # it stalled on the last point: all is there
+        if ("simulation(s) aborted" in said or "Timestep too small" in said) and not whole:
             for f in deck.parent.glob("*.txt"):   # a part of a run is not a result
                 f.unlink()
             done.stderr = (done.stderr or "") + "\nngspice gave up: " + " ".join(l for l in said.splitlines() if "too small" in l or "aborted" in l)[:300]
@@ -144,7 +158,7 @@ def use():
     subprocess.run = run
     import rules as R
     R.CORNERS.clear()
-    R.CORNERS["tt"] = {"dvth": 0.0, "mobility": 1.0, "vdd": VDD, "vdda": VDDA, "temp": 25}
+    R.CORNERS[CORNER] = {"dvth": 0.0, "mobility": 1.0, "vdd": VDD, "vdda": VDDA, "temp": _C["temp"]}   # the shifts are in the model file
     import sram_bitcell as B
     import sram_periph as S
     B.sigma_vth = sigma_vth
@@ -164,7 +178,7 @@ def dual():
     D.CELL_W, D.CELL_H = CELL10_W, CELL_H
     D.C_CELL_RBL = S.C_CELL_BL * CELL["pd"] / CELL["pg"]
     # GAP: the first clock is high for 200 ps, and sram_dual_char.py looks for the measured edge from GAP - 200 on
-    D.T_RUN["tt"], D.GAP["tt"], D.SETUP["tt"], D.STEP = 1400, 500, 80, 0.5
+    D.T_RUN[CORNER], D.GAP[CORNER], D.SETUP[CORNER], D.STEP = int(1400 * SLOWER), int(500 * SLOWER), int(80 * SLOWER), float(os.environ.get("SRAM_STEP", 0.5))
     D.K1 = 1    # port 1's replica: one cell on, so its amplifier fires on 120 mV (3 sigma of its offset is 62)
     D.OUT = ROOT / "build" / "sram" / NODE
     D.OUT.mkdir(parents=True, exist_ok=True)

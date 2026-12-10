@@ -8,7 +8,10 @@
 
 PMOS is solved mirrored: its numbers are |Vgs|, |Vds|, |Id|.
 
-Usage: python3 -m physics.run_iv [node] [temperature] [--jobs N]
+A corner's temperature is the same device hotter or colder, so its gate keeps the
+work function tuned at the baseline temperature: --gate-from 25.
+
+Usage: python3 -m physics.run_iv [node] [temperature] [--jobs N] [--gate-from T]
 """
 import argparse
 import sys
@@ -71,7 +74,7 @@ def line(job):
     return out
 
 
-def run(node_name, temp, jobs):
+def run(node_name, temp, jobs, gate_from=None):
     nd = common.node(node_name)
     sw = nd["sweep"]
     vdd = nd["vdd"]
@@ -84,8 +87,13 @@ def run(node_name, temp, jobs):
     CACHE.mkdir(parents=True, exist_ok=True)
     for kind in ("nmos", "pmos"):
         with common.timed("physics", node_name, f"negf_{kind}_{temp}C") as note:
-            offset, ioff, tv, ti, reached = tune(nd, kind, temp)
-            print(f"{kind}: gate offset {offset:+.4f} V, Ioff {'reached' if reached else 'NOT reached'}", flush=True)
+            if gate_from is None:
+                offset, ioff, tv, ti, reached = tune(nd, kind, temp)
+                print(f"{kind}: gate offset {offset:+.4f} V, Ioff {'reached' if reached else 'NOT reached'}", flush=True)
+            else:
+                base = np.load(CACHE / f"{node_name}_{kind}_{gate_from}C.npz")
+                offset, reached, tv, ti = float(base["gate_offset"]), bool(base["ioff_reached"]), base["tune_vgs"], base["tune_id"] / nd["sheets"]
+                print(f"{kind}: gate offset {offset:+.4f} V, as tuned at {gate_from} C", flush=True)
             with Pool(jobs) as pool:
                 lines = pool.map(line, [(nd, kind, temp, offset, v, vgs) for v in vds])
             s = Sheet(nd, nd["carriers"][kind], temp)
@@ -117,8 +125,9 @@ def main():
     p.add_argument("node", nargs="?", default="7nm")
     p.add_argument("temperature", nargs="?", type=int, default=25)
     p.add_argument("--jobs", type=int, default=12)
+    p.add_argument("--gate-from", type=int, default=None, help="keep the gate offset tuned at this temperature")
     a = p.parse_args()
-    run(a.node, a.temperature, a.jobs)
+    run(a.node, a.temperature, a.jobs, a.gate_from)
 
 
 if __name__ == "__main__":

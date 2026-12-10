@@ -1,0 +1,239 @@
+{
+ "rules": [
+  {
+   "rule": "M1.W",
+   "text": "M1 width under 13.5 nm"
+  },
+  {
+   "rule": "M1.S",
+   "text": "M1 space under 13.5 nm"
+  },
+  {
+   "rule": "V1.W",
+   "text": "V1 width under 13.5 nm"
+  },
+  {
+   "rule": "V1.S",
+   "text": "V1 space under 13.5 nm"
+  },
+  {
+   "rule": "M2.W",
+   "text": "M2 width under 19 nm"
+  },
+  {
+   "rule": "M2.S",
+   "text": "M2 space under 19 nm"
+  },
+  {
+   "rule": "V2.W",
+   "text": "V2 width under 19 nm"
+  },
+  {
+   "rule": "V2.S",
+   "text": "V2 space under 19 nm"
+  },
+  {
+   "rule": "M3.W",
+   "text": "M3 width under 13.5 nm"
+  },
+  {
+   "rule": "M3.S",
+   "text": "M3 space under 13.5 nm"
+  },
+  {
+   "rule": "V3.W",
+   "text": "V3 width under 13.5 nm"
+  },
+  {
+   "rule": "V3.S",
+   "text": "V3 space under 13.5 nm"
+  },
+  {
+   "rule": "M4.W",
+   "text": "M4 width under 27 nm"
+  },
+  {
+   "rule": "M4.S",
+   "text": "M4 space under 27 nm"
+  },
+  {
+   "rule": "V4.W",
+   "text": "V4 width under 27 nm"
+  },
+  {
+   "rule": "V4.S",
+   "text": "V4 space under 27 nm"
+  },
+  {
+   "rule": "M5.W",
+   "text": "M5 width under 27 nm"
+  },
+  {
+   "rule": "M5.S",
+   "text": "M5 space under 27 nm"
+  },
+  {
+   "rule": "V5.W",
+   "text": "V5 width under 27 nm"
+  },
+  {
+   "rule": "V5.S",
+   "text": "V5 space under 27 nm"
+  },
+  {
+   "rule": "M6.W",
+   "text": "M6 width under 54 nm"
+  },
+  {
+   "rule": "M6.S",
+   "text": "M6 space under 54 nm"
+  },
+  {
+   "rule": "V6.W",
+   "text": "V6 width under 54 nm"
+  },
+  {
+   "rule": "V6.S",
+   "text": "V6 space under 54 nm"
+  },
+  {
+   "rule": "M7.W",
+   "text": "M7 width under 54 nm"
+  },
+  {
+   "rule": "M7.S",
+   "text": "M7 space under 54 nm"
+  },
+  {
+   "rule": "GATE.W",
+   "text": "a core gate under 7 nm"
+  },
+  {
+   "rule": "GATE.W.MAX",
+   "text": "a core gate over 7 nm (a longer gate must be inside TKOX)"
+  },
+  {
+   "rule": "GATE.S",
+   "text": "gates under 31 nm apart"
+  },
+  {
+   "rule": "ACTIVE.W",
+   "text": "active area under 12 nm wide"
+  },
+  {
+   "rule": "TKOX.GATE.W",
+   "text": "a gate inside TKOX under 150 nm"
+  },
+  {
+   "rule": "TKOX.ACTIVE.W",
+   "text": "active area inside TKOX under a fin pitch, 48 nm"
+  },
+  {
+   "rule": "TKOX.EN",
+   "text": "TKOX under 54 nm past its active area"
+  },
+  {
+   "rule": "TKOX.CUT",
+   "text": "active area half inside TKOX"
+  },
+  {
+   "rule": "TKOX.S",
+   "text": "TKOX under 108 nm from a core active area"
+  },
+  {
+   "rule": "TKOX.W",
+   "text": "TKOX under 156 nm wide: a fin and the marker past it"
+  }
+ ],
+ "layouts": {
+  "pdk_7nm/libs.ref/sub10_7nm_io/gds/sub10_7nm_io.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_macros/gds/sub10_7nm_dco.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_macros/gds/sub10_7nm_efuse_128.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_macros/gds/sub10_7nm_por.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_macros/gds/sub10_7nm_ro_ref.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_macros/gds/sub10_7nm_ro_trng.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_sc/gds/sub10_7nm_sc.gds": {},
+  "pdk_7nm/libs.ref/sub10_7nm_sram/gds/sub10_7nm_sram_1rw1r_512x32.gds": {}
+ },
+ "wrong": {
+  "M1.W": {
+   "found": {
+    "M1.W": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "M2.S": {
+   "found": {
+    "M2.S": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "M5.W": {
+   "found": {
+    "M5.W": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "GATE.W.MAX": {
+   "found": {
+    "GATE.W.MAX": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "GATE.S": {
+   "found": {
+    "GATE.S": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "TKOX.GATE.W": {
+   "found": {
+    "TKOX.GATE.W": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "TKOX.EN": {
+   "found": {
+    "TKOX.EN": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  },
+  "TKOX.S": {
+   "found": {
+    "TKOX.S": 1,
+    "cells": [
+     "WRONG"
+    ]
+   },
+   "ok": true
+  }
+ },
+ "pins": {
+  "cells": 57,
+  "differ": {},
+  "no_layout": [],
+  "ok": true
+ },
+ "ok": true
+}

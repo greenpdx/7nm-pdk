@@ -262,7 +262,9 @@ endmodule
     return model, blackbox
 
 
-def liberty(ch):
+def liberty(ch, corner="tt"):
+    import common
+    CORNER, temp = common.corner_tag(NODE, corner), common.corner(NODE, corner)["temp"]
     """Liberty from sram/dual.py's numbers. Times in ns, capacitance in pF, energy in pJ, leakage in nW."""
     (w, h), _, _ = geometry()
     vdd = ch["vdd"]
@@ -310,11 +312,11 @@ def liberty(ch):
            f"library ({lib}) {{", "  delay_model : table_lookup ;", "  technology (cmos) ;", '  time_unit : "1ns" ;',
            '  voltage_unit : "1V" ;', '  current_unit : "1mA" ;', '  pulling_resistance_unit : "1kohm" ;',
            '  leakage_power_unit : "1nW" ;', "  capacitive_load_unit (1, pf) ;", "  nom_process : 1 ;",
-           f"  nom_voltage : {vdd} ;", "  nom_temperature : 25 ;", f"  voltage_map (VDD, {vdd}) ;", "  voltage_map (VSS, 0) ;",
+           f"  nom_voltage : {vdd} ;", f"  nom_temperature : {temp} ;", f"  voltage_map (VDD, {vdd}) ;", "  voltage_map (VSS, 0) ;",
            "  input_threshold_pct_rise : 50 ;", "  input_threshold_pct_fall : 50 ;", "  output_threshold_pct_rise : 50 ;",
            "  output_threshold_pct_fall : 50 ;", "  slew_lower_threshold_pct_rise : 20 ;", "  slew_lower_threshold_pct_fall : 20 ;",
            "  slew_upper_threshold_pct_rise : 80 ;", "  slew_upper_threshold_pct_fall : 80 ;", "  slew_derate_from_library : 1 ;",
-           f"  operating_conditions ({CORNER}) {{", "    process : 1 ;", f"    voltage : {vdd} ;", "    temperature : 25 ;",
+           f"  operating_conditions ({CORNER}) {{", "    process : 1 ;", f"    voltage : {vdd} ;", f"    temperature : {temp} ;",
            "    tree_type : balanced_tree ;", "  }", f"  default_operating_conditions : {CORNER} ;",
            "  lu_table_template (sram_delay) {", "    variable_1 : input_net_transition ;",
            "    variable_2 : total_output_net_capacitance ;", f'    index_1 ("{slews}") ;', f'    index_2 ("{loads}") ;', "  }",
@@ -351,11 +353,12 @@ def main():
     (OUT / "verilog" / f"{NAME}.v").write_text(model)
     (OUT / "verilog" / f"{NAME}_blackbox.v").write_text(bb)
     made = ["lef", "gds", "verilog"]
-    ch = ROOT / "build" / "sram" / NODE / f"char_{ROWS}x{COLS}_tt.json"
-    if ch.exists():
-        lib, text = liberty(json.loads(ch.read_text()))
-        (OUT / "lib" / f"{lib}.lib").write_text(text)
-        made.append("lib")
+    for corner in ("tt", "ss", "ff"):
+        ch = ROOT / "build" / "sram" / NODE / f"char_{ROWS}x{COLS}_{corner}.json"
+        if ch.exists():
+            lib, text = liberty(json.loads(ch.read_text()), corner)
+            (OUT / "lib" / f"{lib}.lib").write_text(text)
+            made.append(f"lib {corner}")
     (w, h), pins, supplies = geometry()
     print(f"{NAME}: {um(w)} x {um(h)} um, {len(pins)} pins, {sum(len(r) for r in supplies.values())} supply lines; {', '.join(made)} in {OUT}")
 

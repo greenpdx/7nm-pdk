@@ -2084,6 +2084,742 @@ Cw_con con VSS 2.625e-17
 Cw_sn sn VSS 2.625e-17
 .ends
 
+.subckt DLY_X1 A X VDD VSS
+Rsh_i1 i1 VSS 1e+13
+Rsh_i2 i2 VSS 1e+13
+Rsh_i3 i3 VSS 1e+13
+Xp1 p1_d A p1_s VDD pfet_7 nfin=3
+Rp1d d1 p1_d 1341
+Rp1s i1 p1_s 978.3
+Cp1gd A d1 6.577e-18
+Cp1gs A i1 6.577e-18
+Xp2 p2_d A p2_s VDD pfet_7 nfin=3
+Rp2d i1 p2_d 978.3
+Rp2s i2 p2_s 978.3
+Cp2gd A i1 6.577e-18
+Cp2gs A i2 6.577e-18
+Xp3 p3_d A p3_s VDD pfet_7 nfin=3
+Rp3d i2 p3_d 978.3
+Rp3s i3 p3_s 978.3
+Cp3gd A i2 6.577e-18
+Cp3gs A i3 6.577e-18
+Xp4 p4_d A p4_s VDD pfet_7 nfin=3
+Rp4d i3 p4_d 978.3
+Rp4s VDD p4_s 1341
+Cp4gd A i3 6.577e-18
+Cp4gs A VDD 6.577e-18
+Rsh_i4 i4 VSS 1e+13
+Rsh_i5 i5 VSS 1e+13
+Rsh_i6 i6 VSS 1e+13
+Xn5 n5_d A n5_s VSS nfet_7 nfin=3
+Rn5d d1 n5_d 884.1
+Rn5s i4 n5_s 521.7
+Cn5gd A d1 6.577e-18
+Cn5gs A i4 6.577e-18
+Xn6 n6_d A n6_s VSS nfet_7 nfin=3
+Rn6d i4 n6_d 521.7
+Rn6s i5 n6_s 521.7
+Cn6gd A i4 6.577e-18
+Cn6gs A i5 6.577e-18
+Xn7 n7_d A n7_s VSS nfet_7 nfin=3
+Rn7d i5 n7_d 521.7
+Rn7s i6 n7_s 521.7
+Cn7gd A i5 6.577e-18
+Cn7gs A i6 6.577e-18
+Xn8 n8_d A n8_s VSS nfet_7 nfin=3
+Rn8d i6 n8_d 521.7
+Rn8s VSS n8_s 884.1
+Cn8gd A i6 6.577e-18
+Cn8gs A VSS 6.577e-18
+Rsh_i7 i7 VSS 1e+13
+Rsh_i8 i8 VSS 1e+13
+Rsh_i9 i9 VSS 1e+13
+Xp9 p9_d d1 p9_s VDD pfet_7 nfin=3
+Rp9d d2 p9_d 1341
+Rp9s i7 p9_s 978.3
+Cp9gd d1 d2 6.577e-18
+Cp9gs d1 i7 6.577e-18
+Xp10 p10_d d1 p10_s VDD pfet_7 nfin=3
+Rp10d i7 p10_d 978.3
+Rp10s i8 p10_s 978.3
+Cp10gd d1 i7 6.577e-18
+Cp10gs d1 i8 6.577e-18
+Xp11 p11_d d1 p11_s VDD pfet_7 nfin=3
+Rp11d i8 p11_d 978.3
+Rp11s i9 p11_s 978.3
+Cp11gd d1 i8 6.577e-18
+Cp11gs d1 i9 6.577e-18
+Xp12 p12_d d1 p12_s VDD pfet_7 nfin=3
+Rp12d i9 p12_d 978.3
+Rp12s VDD p12_s 1341
+Cp12gd d1 i9 6.577e-18
+Cp12gs d1 VDD 6.577e-18
+Rsh_i10 i10 VSS 1e+13
+Rsh_i11 i11 VSS 1e+13
+Rsh_i12 i12 VSS 1e+13
+Xn13 n13_d d1 n13_s VSS nfet_7 nfin=3
+Rn13d d2 n13_d 884.1
+Rn13s i10 n13_s 521.7
+Cn13gd d1 d2 6.577e-18
+Cn13gs d1 i10 6.577e-18
+Xn14 n14_d d1 n14_s VSS nfet_7 nfin=3
+Rn14d i10 n14_d 521.7
+Rn14s i11 n14_s 521.7
+Cn14gd d1 i10 6.577e-18
+Cn14gs d1 i11 6.577e-18
+Xn15 n15_d d1 n15_s VSS nfet_7 nfin=3
+Rn15d i11 n15_d 521.7
+Rn15s i12 n15_s 521.7
+Cn15gd d1 i11 6.577e-18
+Cn15gs d1 i12 6.577e-18
+Xn16 n16_d d1 n16_s VSS nfet_7 nfin=3
+Rn16d i12 n16_d 521.7
+Rn16s VSS n16_s 884.1
+Cn16gd d1 i12 6.577e-18
+Cn16gs d1 VSS 6.577e-18
+Xp17 p17_d d2 p17_s VDD pfet_7 nfin=3
+Rp17d xn p17_d 1341
+Rp17s VDD p17_s 1341
+Cp17gd d2 xn 6.577e-18
+Cp17gs d2 VDD 6.577e-18
+Xn18 n18_d d2 n18_s VSS nfet_7 nfin=3
+Rn18d xn n18_d 884.1
+Rn18s VSS n18_s 884.1
+Cn18gd d2 xn 6.577e-18
+Cn18gs d2 VSS 6.577e-18
+Xp19 p19_d xn p19_s VDD pfet_7 nfin=3
+Rp19d X p19_d 1341
+Rp19s VDD p19_s 1341
+Cp19gd xn X 6.577e-18
+Cp19gs xn VDD 6.577e-18
+Xn20 n20_d xn n20_s VSS nfet_7 nfin=3
+Rn20d X n20_d 884.1
+Rn20s VSS n20_s 884.1
+Cn20gd xn X 6.577e-18
+Cn20gs xn VSS 6.577e-18
+Cw_A A VSS 3.176e-18
+Cw_X X VSS 8.025e-17
+Cw_d1 d1 VSS 2.625e-17
+Cw_d2 d2 VSS 2.625e-17
+Cw_xn xn VSS 2.625e-17
+.ends
+
+.subckt DLY_X2 A X VDD VSS
+Rsh_i1 i1 VSS 1e+13
+Rsh_i2 i2 VSS 1e+13
+Rsh_i3 i3 VSS 1e+13
+Xp1 p1_d A p1_s VDD pfet_7 nfin=3
+Rp1d d1 p1_d 1341
+Rp1s i1 p1_s 978.3
+Cp1gd A d1 6.577e-18
+Cp1gs A i1 6.577e-18
+Xp2 p2_d A p2_s VDD pfet_7 nfin=3
+Rp2d i1 p2_d 978.3
+Rp2s i2 p2_s 978.3
+Cp2gd A i1 6.577e-18
+Cp2gs A i2 6.577e-18
+Xp3 p3_d A p3_s VDD pfet_7 nfin=3
+Rp3d i2 p3_d 978.3
+Rp3s i3 p3_s 978.3
+Cp3gd A i2 6.577e-18
+Cp3gs A i3 6.577e-18
+Xp4 p4_d A p4_s VDD pfet_7 nfin=3
+Rp4d i3 p4_d 978.3
+Rp4s VDD p4_s 1341
+Cp4gd A i3 6.577e-18
+Cp4gs A VDD 6.577e-18
+Rsh_i4 i4 VSS 1e+13
+Rsh_i5 i5 VSS 1e+13
+Rsh_i6 i6 VSS 1e+13
+Xn5 n5_d A n5_s VSS nfet_7 nfin=3
+Rn5d d1 n5_d 884.1
+Rn5s i4 n5_s 521.7
+Cn5gd A d1 6.577e-18
+Cn5gs A i4 6.577e-18
+Xn6 n6_d A n6_s VSS nfet_7 nfin=3
+Rn6d i4 n6_d 521.7
+Rn6s i5 n6_s 521.7
+Cn6gd A i4 6.577e-18
+Cn6gs A i5 6.577e-18
+Xn7 n7_d A n7_s VSS nfet_7 nfin=3
+Rn7d i5 n7_d 521.7
+Rn7s i6 n7_s 521.7
+Cn7gd A i5 6.577e-18
+Cn7gs A i6 6.577e-18
+Xn8 n8_d A n8_s VSS nfet_7 nfin=3
+Rn8d i6 n8_d 521.7
+Rn8s VSS n8_s 884.1
+Cn8gd A i6 6.577e-18
+Cn8gs A VSS 6.577e-18
+Rsh_i7 i7 VSS 1e+13
+Rsh_i8 i8 VSS 1e+13
+Rsh_i9 i9 VSS 1e+13
+Xp9 p9_d d1 p9_s VDD pfet_7 nfin=3
+Rp9d d2 p9_d 1341
+Rp9s i7 p9_s 978.3
+Cp9gd d1 d2 6.577e-18
+Cp9gs d1 i7 6.577e-18
+Xp10 p10_d d1 p10_s VDD pfet_7 nfin=3
+Rp10d i7 p10_d 978.3
+Rp10s i8 p10_s 978.3
+Cp10gd d1 i7 6.577e-18
+Cp10gs d1 i8 6.577e-18
+Xp11 p11_d d1 p11_s VDD pfet_7 nfin=3
+Rp11d i8 p11_d 978.3
+Rp11s i9 p11_s 978.3
+Cp11gd d1 i8 6.577e-18
+Cp11gs d1 i9 6.577e-18
+Xp12 p12_d d1 p12_s VDD pfet_7 nfin=3
+Rp12d i9 p12_d 978.3
+Rp12s VDD p12_s 1341
+Cp12gd d1 i9 6.577e-18
+Cp12gs d1 VDD 6.577e-18
+Rsh_i10 i10 VSS 1e+13
+Rsh_i11 i11 VSS 1e+13
+Rsh_i12 i12 VSS 1e+13
+Xn13 n13_d d1 n13_s VSS nfet_7 nfin=3
+Rn13d d2 n13_d 884.1
+Rn13s i10 n13_s 521.7
+Cn13gd d1 d2 6.577e-18
+Cn13gs d1 i10 6.577e-18
+Xn14 n14_d d1 n14_s VSS nfet_7 nfin=3
+Rn14d i10 n14_d 521.7
+Rn14s i11 n14_s 521.7
+Cn14gd d1 i10 6.577e-18
+Cn14gs d1 i11 6.577e-18
+Xn15 n15_d d1 n15_s VSS nfet_7 nfin=3
+Rn15d i11 n15_d 521.7
+Rn15s i12 n15_s 521.7
+Cn15gd d1 i11 6.577e-18
+Cn15gs d1 i12 6.577e-18
+Xn16 n16_d d1 n16_s VSS nfet_7 nfin=3
+Rn16d i12 n16_d 521.7
+Rn16s VSS n16_s 884.1
+Cn16gd d1 i12 6.577e-18
+Cn16gs d1 VSS 6.577e-18
+Rsh_i13 i13 VSS 1e+13
+Rsh_i14 i14 VSS 1e+13
+Rsh_i15 i15 VSS 1e+13
+Xp17 p17_d d2 p17_s VDD pfet_7 nfin=3
+Rp17d d3 p17_d 1341
+Rp17s i13 p17_s 978.3
+Cp17gd d2 d3 6.577e-18
+Cp17gs d2 i13 6.577e-18
+Xp18 p18_d d2 p18_s VDD pfet_7 nfin=3
+Rp18d i13 p18_d 978.3
+Rp18s i14 p18_s 978.3
+Cp18gd d2 i13 6.577e-18
+Cp18gs d2 i14 6.577e-18
+Xp19 p19_d d2 p19_s VDD pfet_7 nfin=3
+Rp19d i14 p19_d 978.3
+Rp19s i15 p19_s 978.3
+Cp19gd d2 i14 6.577e-18
+Cp19gs d2 i15 6.577e-18
+Xp20 p20_d d2 p20_s VDD pfet_7 nfin=3
+Rp20d i15 p20_d 978.3
+Rp20s VDD p20_s 1341
+Cp20gd d2 i15 6.577e-18
+Cp20gs d2 VDD 6.577e-18
+Rsh_i16 i16 VSS 1e+13
+Rsh_i17 i17 VSS 1e+13
+Rsh_i18 i18 VSS 1e+13
+Xn21 n21_d d2 n21_s VSS nfet_7 nfin=3
+Rn21d d3 n21_d 884.1
+Rn21s i16 n21_s 521.7
+Cn21gd d2 d3 6.577e-18
+Cn21gs d2 i16 6.577e-18
+Xn22 n22_d d2 n22_s VSS nfet_7 nfin=3
+Rn22d i16 n22_d 521.7
+Rn22s i17 n22_s 521.7
+Cn22gd d2 i16 6.577e-18
+Cn22gs d2 i17 6.577e-18
+Xn23 n23_d d2 n23_s VSS nfet_7 nfin=3
+Rn23d i17 n23_d 521.7
+Rn23s i18 n23_s 521.7
+Cn23gd d2 i17 6.577e-18
+Cn23gs d2 i18 6.577e-18
+Xn24 n24_d d2 n24_s VSS nfet_7 nfin=3
+Rn24d i18 n24_d 521.7
+Rn24s VSS n24_s 884.1
+Cn24gd d2 i18 6.577e-18
+Cn24gs d2 VSS 6.577e-18
+Rsh_i19 i19 VSS 1e+13
+Rsh_i20 i20 VSS 1e+13
+Rsh_i21 i21 VSS 1e+13
+Xp25 p25_d d3 p25_s VDD pfet_7 nfin=3
+Rp25d d4 p25_d 1341
+Rp25s i19 p25_s 978.3
+Cp25gd d3 d4 6.577e-18
+Cp25gs d3 i19 6.577e-18
+Xp26 p26_d d3 p26_s VDD pfet_7 nfin=3
+Rp26d i19 p26_d 978.3
+Rp26s i20 p26_s 978.3
+Cp26gd d3 i19 6.577e-18
+Cp26gs d3 i20 6.577e-18
+Xp27 p27_d d3 p27_s VDD pfet_7 nfin=3
+Rp27d i20 p27_d 978.3
+Rp27s i21 p27_s 978.3
+Cp27gd d3 i20 6.577e-18
+Cp27gs d3 i21 6.577e-18
+Xp28 p28_d d3 p28_s VDD pfet_7 nfin=3
+Rp28d i21 p28_d 978.3
+Rp28s VDD p28_s 1341
+Cp28gd d3 i21 6.577e-18
+Cp28gs d3 VDD 6.577e-18
+Rsh_i22 i22 VSS 1e+13
+Rsh_i23 i23 VSS 1e+13
+Rsh_i24 i24 VSS 1e+13
+Xn29 n29_d d3 n29_s VSS nfet_7 nfin=3
+Rn29d d4 n29_d 884.1
+Rn29s i22 n29_s 521.7
+Cn29gd d3 d4 6.577e-18
+Cn29gs d3 i22 6.577e-18
+Xn30 n30_d d3 n30_s VSS nfet_7 nfin=3
+Rn30d i22 n30_d 521.7
+Rn30s i23 n30_s 521.7
+Cn30gd d3 i22 6.577e-18
+Cn30gs d3 i23 6.577e-18
+Xn31 n31_d d3 n31_s VSS nfet_7 nfin=3
+Rn31d i23 n31_d 521.7
+Rn31s i24 n31_s 521.7
+Cn31gd d3 i23 6.577e-18
+Cn31gs d3 i24 6.577e-18
+Xn32 n32_d d3 n32_s VSS nfet_7 nfin=3
+Rn32d i24 n32_d 521.7
+Rn32s VSS n32_s 884.1
+Cn32gd d3 i24 6.577e-18
+Cn32gs d3 VSS 6.577e-18
+Xp33 p33_d d4 p33_s VDD pfet_7 nfin=3
+Rp33d xn p33_d 1341
+Rp33s VDD p33_s 1341
+Cp33gd d4 xn 6.577e-18
+Cp33gs d4 VDD 6.577e-18
+Xn34 n34_d d4 n34_s VSS nfet_7 nfin=3
+Rn34d xn n34_d 884.1
+Rn34s VSS n34_s 884.1
+Cn34gd d4 xn 6.577e-18
+Cn34gs d4 VSS 6.577e-18
+Xp35 p35_d xn p35_s VDD pfet_7 nfin=3
+Rp35d X p35_d 1341
+Rp35s VDD p35_s 1341
+Cp35gd xn X 6.577e-18
+Cp35gs xn VDD 6.577e-18
+Xn36 n36_d xn n36_s VSS nfet_7 nfin=3
+Rn36d X n36_d 884.1
+Rn36s VSS n36_s 884.1
+Cn36gd xn X 6.577e-18
+Cn36gs xn VSS 6.577e-18
+Cw_A A VSS 3.176e-18
+Cw_X X VSS 1.374e-16
+Cw_d1 d1 VSS 2.625e-17
+Cw_d2 d2 VSS 2.625e-17
+Cw_d3 d3 VSS 2.625e-17
+Cw_d4 d4 VSS 2.625e-17
+Cw_xn xn VSS 2.625e-17
+.ends
+
+.subckt DLY_X4 A X VDD VSS
+Rsh_i1 i1 VSS 1e+13
+Rsh_i2 i2 VSS 1e+13
+Rsh_i3 i3 VSS 1e+13
+Xp1 p1_d A p1_s VDD pfet_7 nfin=3
+Rp1d d1 p1_d 1341
+Rp1s i1 p1_s 978.3
+Cp1gd A d1 6.577e-18
+Cp1gs A i1 6.577e-18
+Xp2 p2_d A p2_s VDD pfet_7 nfin=3
+Rp2d i1 p2_d 978.3
+Rp2s i2 p2_s 978.3
+Cp2gd A i1 6.577e-18
+Cp2gs A i2 6.577e-18
+Xp3 p3_d A p3_s VDD pfet_7 nfin=3
+Rp3d i2 p3_d 978.3
+Rp3s i3 p3_s 978.3
+Cp3gd A i2 6.577e-18
+Cp3gs A i3 6.577e-18
+Xp4 p4_d A p4_s VDD pfet_7 nfin=3
+Rp4d i3 p4_d 978.3
+Rp4s VDD p4_s 1341
+Cp4gd A i3 6.577e-18
+Cp4gs A VDD 6.577e-18
+Rsh_i4 i4 VSS 1e+13
+Rsh_i5 i5 VSS 1e+13
+Rsh_i6 i6 VSS 1e+13
+Xn5 n5_d A n5_s VSS nfet_7 nfin=3
+Rn5d d1 n5_d 884.1
+Rn5s i4 n5_s 521.7
+Cn5gd A d1 6.577e-18
+Cn5gs A i4 6.577e-18
+Xn6 n6_d A n6_s VSS nfet_7 nfin=3
+Rn6d i4 n6_d 521.7
+Rn6s i5 n6_s 521.7
+Cn6gd A i4 6.577e-18
+Cn6gs A i5 6.577e-18
+Xn7 n7_d A n7_s VSS nfet_7 nfin=3
+Rn7d i5 n7_d 521.7
+Rn7s i6 n7_s 521.7
+Cn7gd A i5 6.577e-18
+Cn7gs A i6 6.577e-18
+Xn8 n8_d A n8_s VSS nfet_7 nfin=3
+Rn8d i6 n8_d 521.7
+Rn8s VSS n8_s 884.1
+Cn8gd A i6 6.577e-18
+Cn8gs A VSS 6.577e-18
+Rsh_i7 i7 VSS 1e+13
+Rsh_i8 i8 VSS 1e+13
+Rsh_i9 i9 VSS 1e+13
+Xp9 p9_d d1 p9_s VDD pfet_7 nfin=3
+Rp9d d2 p9_d 1341
+Rp9s i7 p9_s 978.3
+Cp9gd d1 d2 6.577e-18
+Cp9gs d1 i7 6.577e-18
+Xp10 p10_d d1 p10_s VDD pfet_7 nfin=3
+Rp10d i7 p10_d 978.3
+Rp10s i8 p10_s 978.3
+Cp10gd d1 i7 6.577e-18
+Cp10gs d1 i8 6.577e-18
+Xp11 p11_d d1 p11_s VDD pfet_7 nfin=3
+Rp11d i8 p11_d 978.3
+Rp11s i9 p11_s 978.3
+Cp11gd d1 i8 6.577e-18
+Cp11gs d1 i9 6.577e-18
+Xp12 p12_d d1 p12_s VDD pfet_7 nfin=3
+Rp12d i9 p12_d 978.3
+Rp12s VDD p12_s 1341
+Cp12gd d1 i9 6.577e-18
+Cp12gs d1 VDD 6.577e-18
+Rsh_i10 i10 VSS 1e+13
+Rsh_i11 i11 VSS 1e+13
+Rsh_i12 i12 VSS 1e+13
+Xn13 n13_d d1 n13_s VSS nfet_7 nfin=3
+Rn13d d2 n13_d 884.1
+Rn13s i10 n13_s 521.7
+Cn13gd d1 d2 6.577e-18
+Cn13gs d1 i10 6.577e-18
+Xn14 n14_d d1 n14_s VSS nfet_7 nfin=3
+Rn14d i10 n14_d 521.7
+Rn14s i11 n14_s 521.7
+Cn14gd d1 i10 6.577e-18
+Cn14gs d1 i11 6.577e-18
+Xn15 n15_d d1 n15_s VSS nfet_7 nfin=3
+Rn15d i11 n15_d 521.7
+Rn15s i12 n15_s 521.7
+Cn15gd d1 i11 6.577e-18
+Cn15gs d1 i12 6.577e-18
+Xn16 n16_d d1 n16_s VSS nfet_7 nfin=3
+Rn16d i12 n16_d 521.7
+Rn16s VSS n16_s 884.1
+Cn16gd d1 i12 6.577e-18
+Cn16gs d1 VSS 6.577e-18
+Rsh_i13 i13 VSS 1e+13
+Rsh_i14 i14 VSS 1e+13
+Rsh_i15 i15 VSS 1e+13
+Xp17 p17_d d2 p17_s VDD pfet_7 nfin=3
+Rp17d d3 p17_d 1341
+Rp17s i13 p17_s 978.3
+Cp17gd d2 d3 6.577e-18
+Cp17gs d2 i13 6.577e-18
+Xp18 p18_d d2 p18_s VDD pfet_7 nfin=3
+Rp18d i13 p18_d 978.3
+Rp18s i14 p18_s 978.3
+Cp18gd d2 i13 6.577e-18
+Cp18gs d2 i14 6.577e-18
+Xp19 p19_d d2 p19_s VDD pfet_7 nfin=3
+Rp19d i14 p19_d 978.3
+Rp19s i15 p19_s 978.3
+Cp19gd d2 i14 6.577e-18
+Cp19gs d2 i15 6.577e-18
+Xp20 p20_d d2 p20_s VDD pfet_7 nfin=3
+Rp20d i15 p20_d 978.3
+Rp20s VDD p20_s 1341
+Cp20gd d2 i15 6.577e-18
+Cp20gs d2 VDD 6.577e-18
+Rsh_i16 i16 VSS 1e+13
+Rsh_i17 i17 VSS 1e+13
+Rsh_i18 i18 VSS 1e+13
+Xn21 n21_d d2 n21_s VSS nfet_7 nfin=3
+Rn21d d3 n21_d 884.1
+Rn21s i16 n21_s 521.7
+Cn21gd d2 d3 6.577e-18
+Cn21gs d2 i16 6.577e-18
+Xn22 n22_d d2 n22_s VSS nfet_7 nfin=3
+Rn22d i16 n22_d 521.7
+Rn22s i17 n22_s 521.7
+Cn22gd d2 i16 6.577e-18
+Cn22gs d2 i17 6.577e-18
+Xn23 n23_d d2 n23_s VSS nfet_7 nfin=3
+Rn23d i17 n23_d 521.7
+Rn23s i18 n23_s 521.7
+Cn23gd d2 i17 6.577e-18
+Cn23gs d2 i18 6.577e-18
+Xn24 n24_d d2 n24_s VSS nfet_7 nfin=3
+Rn24d i18 n24_d 521.7
+Rn24s VSS n24_s 884.1
+Cn24gd d2 i18 6.577e-18
+Cn24gs d2 VSS 6.577e-18
+Rsh_i19 i19 VSS 1e+13
+Rsh_i20 i20 VSS 1e+13
+Rsh_i21 i21 VSS 1e+13
+Xp25 p25_d d3 p25_s VDD pfet_7 nfin=3
+Rp25d d4 p25_d 1341
+Rp25s i19 p25_s 978.3
+Cp25gd d3 d4 6.577e-18
+Cp25gs d3 i19 6.577e-18
+Xp26 p26_d d3 p26_s VDD pfet_7 nfin=3
+Rp26d i19 p26_d 978.3
+Rp26s i20 p26_s 978.3
+Cp26gd d3 i19 6.577e-18
+Cp26gs d3 i20 6.577e-18
+Xp27 p27_d d3 p27_s VDD pfet_7 nfin=3
+Rp27d i20 p27_d 978.3
+Rp27s i21 p27_s 978.3
+Cp27gd d3 i20 6.577e-18
+Cp27gs d3 i21 6.577e-18
+Xp28 p28_d d3 p28_s VDD pfet_7 nfin=3
+Rp28d i21 p28_d 978.3
+Rp28s VDD p28_s 1341
+Cp28gd d3 i21 6.577e-18
+Cp28gs d3 VDD 6.577e-18
+Rsh_i22 i22 VSS 1e+13
+Rsh_i23 i23 VSS 1e+13
+Rsh_i24 i24 VSS 1e+13
+Xn29 n29_d d3 n29_s VSS nfet_7 nfin=3
+Rn29d d4 n29_d 884.1
+Rn29s i22 n29_s 521.7
+Cn29gd d3 d4 6.577e-18
+Cn29gs d3 i22 6.577e-18
+Xn30 n30_d d3 n30_s VSS nfet_7 nfin=3
+Rn30d i22 n30_d 521.7
+Rn30s i23 n30_s 521.7
+Cn30gd d3 i22 6.577e-18
+Cn30gs d3 i23 6.577e-18
+Xn31 n31_d d3 n31_s VSS nfet_7 nfin=3
+Rn31d i23 n31_d 521.7
+Rn31s i24 n31_s 521.7
+Cn31gd d3 i23 6.577e-18
+Cn31gs d3 i24 6.577e-18
+Xn32 n32_d d3 n32_s VSS nfet_7 nfin=3
+Rn32d i24 n32_d 521.7
+Rn32s VSS n32_s 884.1
+Cn32gd d3 i24 6.577e-18
+Cn32gs d3 VSS 6.577e-18
+Rsh_i25 i25 VSS 1e+13
+Rsh_i26 i26 VSS 1e+13
+Rsh_i27 i27 VSS 1e+13
+Xp33 p33_d d4 p33_s VDD pfet_7 nfin=3
+Rp33d d5 p33_d 1341
+Rp33s i25 p33_s 978.3
+Cp33gd d4 d5 6.577e-18
+Cp33gs d4 i25 6.577e-18
+Xp34 p34_d d4 p34_s VDD pfet_7 nfin=3
+Rp34d i25 p34_d 978.3
+Rp34s i26 p34_s 978.3
+Cp34gd d4 i25 6.577e-18
+Cp34gs d4 i26 6.577e-18
+Xp35 p35_d d4 p35_s VDD pfet_7 nfin=3
+Rp35d i26 p35_d 978.3
+Rp35s i27 p35_s 978.3
+Cp35gd d4 i26 6.577e-18
+Cp35gs d4 i27 6.577e-18
+Xp36 p36_d d4 p36_s VDD pfet_7 nfin=3
+Rp36d i27 p36_d 978.3
+Rp36s VDD p36_s 1341
+Cp36gd d4 i27 6.577e-18
+Cp36gs d4 VDD 6.577e-18
+Rsh_i28 i28 VSS 1e+13
+Rsh_i29 i29 VSS 1e+13
+Rsh_i30 i30 VSS 1e+13
+Xn37 n37_d d4 n37_s VSS nfet_7 nfin=3
+Rn37d d5 n37_d 884.1
+Rn37s i28 n37_s 521.7
+Cn37gd d4 d5 6.577e-18
+Cn37gs d4 i28 6.577e-18
+Xn38 n38_d d4 n38_s VSS nfet_7 nfin=3
+Rn38d i28 n38_d 521.7
+Rn38s i29 n38_s 521.7
+Cn38gd d4 i28 6.577e-18
+Cn38gs d4 i29 6.577e-18
+Xn39 n39_d d4 n39_s VSS nfet_7 nfin=3
+Rn39d i29 n39_d 521.7
+Rn39s i30 n39_s 521.7
+Cn39gd d4 i29 6.577e-18
+Cn39gs d4 i30 6.577e-18
+Xn40 n40_d d4 n40_s VSS nfet_7 nfin=3
+Rn40d i30 n40_d 521.7
+Rn40s VSS n40_s 884.1
+Cn40gd d4 i30 6.577e-18
+Cn40gs d4 VSS 6.577e-18
+Rsh_i31 i31 VSS 1e+13
+Rsh_i32 i32 VSS 1e+13
+Rsh_i33 i33 VSS 1e+13
+Xp41 p41_d d5 p41_s VDD pfet_7 nfin=3
+Rp41d d6 p41_d 1341
+Rp41s i31 p41_s 978.3
+Cp41gd d5 d6 6.577e-18
+Cp41gs d5 i31 6.577e-18
+Xp42 p42_d d5 p42_s VDD pfet_7 nfin=3
+Rp42d i31 p42_d 978.3
+Rp42s i32 p42_s 978.3
+Cp42gd d5 i31 6.577e-18
+Cp42gs d5 i32 6.577e-18
+Xp43 p43_d d5 p43_s VDD pfet_7 nfin=3
+Rp43d i32 p43_d 978.3
+Rp43s i33 p43_s 978.3
+Cp43gd d5 i32 6.577e-18
+Cp43gs d5 i33 6.577e-18
+Xp44 p44_d d5 p44_s VDD pfet_7 nfin=3
+Rp44d i33 p44_d 978.3
+Rp44s VDD p44_s 1341
+Cp44gd d5 i33 6.577e-18
+Cp44gs d5 VDD 6.577e-18
+Rsh_i34 i34 VSS 1e+13
+Rsh_i35 i35 VSS 1e+13
+Rsh_i36 i36 VSS 1e+13
+Xn45 n45_d d5 n45_s VSS nfet_7 nfin=3
+Rn45d d6 n45_d 884.1
+Rn45s i34 n45_s 521.7
+Cn45gd d5 d6 6.577e-18
+Cn45gs d5 i34 6.577e-18
+Xn46 n46_d d5 n46_s VSS nfet_7 nfin=3
+Rn46d i34 n46_d 521.7
+Rn46s i35 n46_s 521.7
+Cn46gd d5 i34 6.577e-18
+Cn46gs d5 i35 6.577e-18
+Xn47 n47_d d5 n47_s VSS nfet_7 nfin=3
+Rn47d i35 n47_d 521.7
+Rn47s i36 n47_s 521.7
+Cn47gd d5 i35 6.577e-18
+Cn47gs d5 i36 6.577e-18
+Xn48 n48_d d5 n48_s VSS nfet_7 nfin=3
+Rn48d i36 n48_d 521.7
+Rn48s VSS n48_s 884.1
+Cn48gd d5 i36 6.577e-18
+Cn48gs d5 VSS 6.577e-18
+Rsh_i37 i37 VSS 1e+13
+Rsh_i38 i38 VSS 1e+13
+Rsh_i39 i39 VSS 1e+13
+Xp49 p49_d d6 p49_s VDD pfet_7 nfin=3
+Rp49d d7 p49_d 1341
+Rp49s i37 p49_s 978.3
+Cp49gd d6 d7 6.577e-18
+Cp49gs d6 i37 6.577e-18
+Xp50 p50_d d6 p50_s VDD pfet_7 nfin=3
+Rp50d i37 p50_d 978.3
+Rp50s i38 p50_s 978.3
+Cp50gd d6 i37 6.577e-18
+Cp50gs d6 i38 6.577e-18
+Xp51 p51_d d6 p51_s VDD pfet_7 nfin=3
+Rp51d i38 p51_d 978.3
+Rp51s i39 p51_s 978.3
+Cp51gd d6 i38 6.577e-18
+Cp51gs d6 i39 6.577e-18
+Xp52 p52_d d6 p52_s VDD pfet_7 nfin=3
+Rp52d i39 p52_d 978.3
+Rp52s VDD p52_s 1341
+Cp52gd d6 i39 6.577e-18
+Cp52gs d6 VDD 6.577e-18
+Rsh_i40 i40 VSS 1e+13
+Rsh_i41 i41 VSS 1e+13
+Rsh_i42 i42 VSS 1e+13
+Xn53 n53_d d6 n53_s VSS nfet_7 nfin=3
+Rn53d d7 n53_d 884.1
+Rn53s i40 n53_s 521.7
+Cn53gd d6 d7 6.577e-18
+Cn53gs d6 i40 6.577e-18
+Xn54 n54_d d6 n54_s VSS nfet_7 nfin=3
+Rn54d i40 n54_d 521.7
+Rn54s i41 n54_s 521.7
+Cn54gd d6 i40 6.577e-18
+Cn54gs d6 i41 6.577e-18
+Xn55 n55_d d6 n55_s VSS nfet_7 nfin=3
+Rn55d i41 n55_d 521.7
+Rn55s i42 n55_s 521.7
+Cn55gd d6 i41 6.577e-18
+Cn55gs d6 i42 6.577e-18
+Xn56 n56_d d6 n56_s VSS nfet_7 nfin=3
+Rn56d i42 n56_d 521.7
+Rn56s VSS n56_s 884.1
+Cn56gd d6 i42 6.577e-18
+Cn56gs d6 VSS 6.577e-18
+Rsh_i43 i43 VSS 1e+13
+Rsh_i44 i44 VSS 1e+13
+Rsh_i45 i45 VSS 1e+13
+Xp57 p57_d d7 p57_s VDD pfet_7 nfin=3
+Rp57d d8 p57_d 1341
+Rp57s i43 p57_s 978.3
+Cp57gd d7 d8 6.577e-18
+Cp57gs d7 i43 6.577e-18
+Xp58 p58_d d7 p58_s VDD pfet_7 nfin=3
+Rp58d i43 p58_d 978.3
+Rp58s i44 p58_s 978.3
+Cp58gd d7 i43 6.577e-18
+Cp58gs d7 i44 6.577e-18
+Xp59 p59_d d7 p59_s VDD pfet_7 nfin=3
+Rp59d i44 p59_d 978.3
+Rp59s i45 p59_s 978.3
+Cp59gd d7 i44 6.577e-18
+Cp59gs d7 i45 6.577e-18
+Xp60 p60_d d7 p60_s VDD pfet_7 nfin=3
+Rp60d i45 p60_d 978.3
+Rp60s VDD p60_s 1341
+Cp60gd d7 i45 6.577e-18
+Cp60gs d7 VDD 6.577e-18
+Rsh_i46 i46 VSS 1e+13
+Rsh_i47 i47 VSS 1e+13
+Rsh_i48 i48 VSS 1e+13
+Xn61 n61_d d7 n61_s VSS nfet_7 nfin=3
+Rn61d d8 n61_d 884.1
+Rn61s i46 n61_s 521.7
+Cn61gd d7 d8 6.577e-18
+Cn61gs d7 i46 6.577e-18
+Xn62 n62_d d7 n62_s VSS nfet_7 nfin=3
+Rn62d i46 n62_d 521.7
+Rn62s i47 n62_s 521.7
+Cn62gd d7 i46 6.577e-18
+Cn62gs d7 i47 6.577e-18
+Xn63 n63_d d7 n63_s VSS nfet_7 nfin=3
+Rn63d i47 n63_d 521.7
+Rn63s i48 n63_s 521.7
+Cn63gd d7 i47 6.577e-18
+Cn63gs d7 i48 6.577e-18
+Xn64 n64_d d7 n64_s VSS nfet_7 nfin=3
+Rn64d i48 n64_d 521.7
+Rn64s VSS n64_s 884.1
+Cn64gd d7 i48 6.577e-18
+Cn64gs d7 VSS 6.577e-18
+Xp65 p65_d d8 p65_s VDD pfet_7 nfin=3
+Rp65d xn p65_d 1341
+Rp65s VDD p65_s 1341
+Cp65gd d8 xn 6.577e-18
+Cp65gs d8 VDD 6.577e-18
+Xn66 n66_d d8 n66_s VSS nfet_7 nfin=3
+Rn66d xn n66_d 884.1
+Rn66s VSS n66_s 884.1
+Cn66gd d8 xn 6.577e-18
+Cn66gs d8 VSS 6.577e-18
+Xp67 p67_d xn p67_s VDD pfet_7 nfin=3
+Rp67d X p67_d 1341
+Rp67s VDD p67_s 1341
+Cp67gd xn X 6.577e-18
+Cp67gs xn VDD 6.577e-18
+Xn68 n68_d xn n68_s VSS nfet_7 nfin=3
+Rn68d X n68_d 884.1
+Rn68s VSS n68_s 884.1
+Cn68gd xn X 6.577e-18
+Cn68gs xn VSS 6.577e-18
+Cw_A A VSS 3.176e-18
+Cw_X X VSS 2.391e-16
+Cw_d1 d1 VSS 2.625e-17
+Cw_d2 d2 VSS 2.625e-17
+Cw_d3 d3 VSS 2.625e-17
+Cw_d4 d4 VSS 2.625e-17
+Cw_d5 d5 VSS 2.625e-17
+Cw_d6 d6 VSS 2.625e-17
+Cw_d7 d7 VSS 2.625e-17
+Cw_d8 d8 VSS 2.625e-17
+Cw_xn xn VSS 2.625e-17
+.ends
+
 .subckt TIEHI_X1 HI VDD VSS
 Xn1 n1_d lo n1_s VSS nfet_7 nfin=3
 Rn1d lo n1_d 884.1

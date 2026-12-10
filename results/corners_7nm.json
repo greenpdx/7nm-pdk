@@ -1,0 +1,85 @@
+{
+ "files": {
+  "ff": "sub10_7nm_ff_0p715v_n40c.lib",
+  "tt": "sub10_7nm_tt_0p65v_25c.lib",
+  "ss": "sub10_7nm_ss_0p585v_100c.lib"
+ },
+ "cells": {
+  "count": 56,
+  "missing_or_partial": {
+   "ff": [
+    "DFFR_X1",
+    "DFF_X1"
+   ],
+   "tt": [],
+   "ss": [
+    "DFFR_X1",
+    "DFF_X1"
+   ]
+  },
+  "ok": false
+ },
+ "order": {
+  "rows": {
+   "fo4_ps": {
+    "ff": 2.525462,
+    "tt": 3.1037524999999997,
+    "ss": 4.257383
+   },
+   "INV_X1_ps": {
+    "ff": 26.755000000000003,
+    "tt": 33.342,
+    "ss": 46.529
+   }
+  },
+  "ok": false
+ },
+ "window": {
+  "rows": {
+   "DFF_X1 ff": {
+    "setup_ps": null,
+    "hold_ps": null,
+    "ok": false
+   },
+   "DFF_X1 tt": {
+    "setup_ps": 30.852999999999998,
+    "hold_ps": 24.247999999999998,
+    "ok": true
+   },
+   "DFF_X1 ss": {
+    "setup_ps": null,
+    "hold_ps": null,
+    "ok": false
+   },
+   "DFFR_X1 ff": {
+    "setup_ps": null,
+    "hold_ps": null,
+    "ok": false
+   },
+   "DFFR_X1 tt": {
+    "setup_ps": 30.789,
+    "hold_ps": 22.428,
+    "ok": true
+   },
+   "DFFR_X1 ss": {
+    "setup_ps": null,
+    "hold_ps": null,
+    "ok": false
+   }
+  },
+  "ok": false
+ },
+ "leakage": {
+  "missing": {
+   "ff": [],
+   "tt": [],
+   "ss": []
+  },
+  "ok": true
+ },
+ "opensta": {
+  "ok": true,
+  "output": ""
+ },
+ "ok": false
+}

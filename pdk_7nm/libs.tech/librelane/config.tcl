@@ -13,8 +13,8 @@ set ::env(TECH_LEFS) "nom_* $::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CEL
 set ::env(CELL_LEFS) [glob "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/lef/*.lef"]
 set ::env(CELL_GDS) [glob "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/gds/*.gds"]
 set ::env(CELL_SPICE_MODELS) [glob "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/spice/*.spice"]
-set ::env(LIB) [dict create "*_tt_0p65v_25c" "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/lib/sub10_7nm_tt_0p65v_25c.lib"]
-set ::env(STA_CORNERS) "nom_tt_0p65v_25c"
+set ::env(LIB) [dict create "*_ff_0p715v_n40c" "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/lib/sub10_7nm_ff_0p715v_n40c.lib" "*_ss_0p585v_100c" "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/lib/sub10_7nm_ss_0p585v_100c.lib" "*_tt_0p65v_25c" "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/$::env(STD_CELL_LIBRARY)/lib/sub10_7nm_tt_0p65v_25c.lib"]
+set ::env(STA_CORNERS) "nom_ff_0p715v_n40c nom_ss_0p585v_100c nom_tt_0p65v_25c"
 set ::env(DEFAULT_CORNER) "nom_tt_0p65v_25c"
 set ::env(TIMING_VIOLATION_CORNERS) "*"
 set ::env(MAX_FANOUT_CONSTRAINT) 10

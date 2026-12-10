@@ -119,7 +119,73 @@ pdk:
     M6: 60
     V6: 65
     M7: 70
+    TKOX: 75                  # marker: the gates inside it have the thick oxide (io_device)
     BOUNDARY: 235
+
+# Corners: the typical device (tt) with its threshold and mobility moved, at a supply
+# and a temperature. No fab stands behind this process, so the spreads are the usual
+# ones of a mature process, the same as the 22 nm kit's (ptm22-pdk).
+corners:
+  tt: {dvth: 0.0, mobility: 1.0, vdd_scale: 1.0, temperature: 25}
+  ss:
+    dvth: 0.030               # V added to both thresholds: about 3 sigma of die-to-die variation
+    mobility: 0.90            # low-field mobility x 0.9. Small in a near-ballistic device: 5 % of on current
+    vdd_scale: 0.90           # supply 10 % low, the usual regulator and IR-drop allowance
+    temperature: 100          # hot: these devices leak most and, near threshold, are slowest hot or cold by supply
+  ff:
+    dvth: -0.030
+    mobility: 1.10
+    vdd_scale: 1.10
+    temperature: -40          # cold: lowest leakage, sharpest switching
+
+io_device:
+  # The 1.8 V transistor for pads, level shifters and fuse programming (models/io_device.py).
+  # Not from the NEGF stage: a long, thick-oxide device is ordinary drift and diffusion, so it
+  # is BSIM-CMG's own long-channel physics set to targets typical of published 1.8 V devices
+  # in fin processes. It is not the point of this kit; no measured data stands behind it.
+  vdd: 1.8                    # the usual I/O supply above a sub-1 V core
+  vdd_tolerance: 0.10         # as the core's corners: 1.62 V in ss, 1.98 V in ff
+  gate_length: 150            # nm: long enough that 1.8 V on the drain neither punches through nor heats carriers
+  eot: 3.0                    # nm: 1.98 V across it is 6.6 MV/cm
+  oxide_field_limit: 7.0      # MV/cm kept across a thick gate oxide for ten years; SiO2 breaks at once above about 10
+  # A thick oxide and its gate metal do not fit the 8 nm between sheets, so here the stack is
+  # not released: the sheets and the layers between them stay one fin, with the gate on three sides.
+  fin_width: 12               # nm: the sheet width
+  fin_height: 36              # nm: the stack, three sheets and the layers between
+  fin_pitch: 48               # nm: room for the thick oxide and gate metal between fins
+  ion_target: {nmos: 600.0e-6, pmos: 450.0e-6}   # A per um of gated width at 1.8 V on gate and drain: typical published
+  ioff_target: 10.0e-12       # A/um at 1.8 V on the drain: the upper end of typical, for a threshold a 0.65 V signal can still switch
+  mobility_exponent: -1.3     # mobility as T to this power: phonon scattering in a silicon inversion layer
+  threshold_per_kelvin: -0.6e-3   # V/K: a silicon transistor's threshold falls about 0.6 mV a kelvin
+  contact_length: 54          # nm of source or drain beside the gate: a contact far longer than the core's, for the current
+  marker_enclosure: 54        # nm the thick-oxide marker reaches past the active area: two M1 pitches for the second oxide's mask
+  marker_to_core: 108         # nm from the marker to a core transistor's active area: the same mask's other edge, twice over
+  contact_resistance: 900     # ohm per fin and side: as a core stack's contact and epi (parasitics/<node>.json)
+
+fuse:
+  # The electrical fuse (macros/fuse.py): a narrow neck of M1 that a current pulse opens for good.
+  # BSIM-CMG does not model electromigration: that the pulse opens the neck is taken from
+  # published fuses, not simulated. What is simulated is everything around it.
+  neck_width: 13.5            # nm: M1's own width, the narrowest line there is
+  neck_length: 520            # nm: 38.5 squares of M1, 100 ohm
+  blow_current_density: 3.0e+8    # A/cm2 that opens a neck within microseconds: as 10 mA through the 0.1 x 0.03 um necks of published fuses
+  program_margin: 1.2         # the programming current over the blow current, in the weakest corner
+  program_pulse: 5.0e-6       # s
+  path_limit: 0.2             # of the blow density, the most anywhere else in the programming path (1/25 of the heating)
+  blown_ohm: 10000            # a neck that opened: at least this
+  weak_ohm: 2000              # a neck that opened badly: must still read as blown
+  reference_ohm: 1000         # what a read compares a fuse with: ten necks' length of wider M1
+  reference_width: 40.5       # nm: three times the neck, so a read does not wear the reference
+  mismatch_avt_mv_um: {core: 0.75, io: 3.0}   # threshold mismatch, sigma = AVT / sqrt(W L): core as the memory's (sram/port22.py); a thick oxide's is several times larger
+  heat_capacity: 3.45e+6      # J/m3 K, copper
+  read_warming_limit: 50      # K: the most one read may warm a neck, counted as if no heat left it; electromigration needs hundreds
+  bus_capacitance_spread: 0.02    # sigma of the difference between the sense amplifier's two bus capacitances
+  bits: 128
+
+macros:
+  # The oscillators, the reset cell and the fuses (macros/).
+  noise_gamma: 1.0            # a transistor's channel noise current is 4 k T gamma g: 2/3 in a long channel, more
+                              # in a short one; 1 is a low value for a 7 nm gate, so the jitter is not overstated
 
 baseline:
   node: 7nm

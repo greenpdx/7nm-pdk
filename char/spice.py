@@ -7,6 +7,7 @@ Stage 2 has its own supply, so its energy per cycle includes the load it charges
 and its short-circuit current. Cin is the charge into the stage-2 inputs while
 they rise, over VDD.
 """
+import os
 import re
 import subprocess
 import tempfile
@@ -15,10 +16,18 @@ from pathlib import Path
 import common
 
 OSDI = common.ROOT / "models" / "osdi" / "bsimcmg.osdi"
+# 100 TOhm from every node to ground. Cold, an off device passes a few pA, less than
+# ngspice needs to find where the nodes between off devices sit, and a run then starts
+# from nonsense or not at all (seen at -40 C in any cell with a series stack). The shunt
+# passes 7 fA a node, under a thousandth of a cell's leakage.
+SHUNT = ".option rshunt=1e14"
+# One thread a run: ngspice starts eight for the model's code, which spin while they wait and
+# gain nothing on circuits this small; the stages run many ngspice at once instead.
+ENV = {**os.environ, "OMP_NUM_THREADS": "1", "OMP_WAIT_POLICY": "passive", "OMP_THREAD_LIMIT": "1"}
 
 
-def models(node_name):
-    return common.ROOT / "models" / f"bsimcmg_{node_name}.lib"
+def models(node_name, corner="tt"):
+    return common.ROOT / "models" / (f"bsimcmg_{node_name}.lib" if corner == "tt" else f"bsimcmg_{node_name}_{corner}.lib")
 
 
 def cells(node_name):
@@ -29,8 +38,8 @@ def run(body, control):
     """Run a deck; returns {name: value} from 'name = value' lines."""
     with tempfile.TemporaryDirectory() as tmp:
         cir = Path(tmp) / "deck.cir"
-        cir.write_text(f"* deck\n{body}\n.control\npre_osdi {OSDI}\n{control}\nquit\n.endc\n.end\n")
-        done = subprocess.run(["ngspice", "-b", str(cir)], capture_output=True, text=True, timeout=1800)
+        cir.write_text(f"* deck\n{SHUNT}\n{body}\n.control\nset num_threads=1\npre_osdi {OSDI}\n{control}\nquit\n.endc\n.end\n")
+        done = subprocess.run(["ngspice", "-b", str(cir)], capture_output=True, text=True, timeout=7200, env=ENV)
     out = {}
     for m in re.finditer(r"^\s*(\w+)\s*=\s*([-+0-9.eE]+)", done.stdout, re.M):
         out[m.group(1).lower()] = float(m.group(2))
@@ -53,12 +62,16 @@ def instance(name, cell, pin, a, y, supply):
     return f"{name} {' '.join(nets.get(p, 'vdd') for p in PORTS[cell])} {cell}"
 
 
-def fo4(node_name, cell="INV_X1", temp=25, pin="A", cells_path=None):
-    """FO4 of an inverting gate: every gate drives four copies of itself through `pin`."""
+def fo4(node_name, cell="INV_X1", temp=25, pin="A", cells_path=None, corner=None):
+    """FO4 of an inverting gate: every gate drives four copies of itself through `pin`.
+    With a corner: its models, supply and temperature."""
     nd = common.node(node_name)
     vdd = nd["vdd"]
+    if corner:
+        c = common.corner(node_name, corner)
+        vdd, temp = c["vdd"], c["temp"]
     half, lo, hi = vdd / 2, 0.2 * vdd, 0.8 * vdd
-    lines = [f".option temp={temp}", f".include {models(node_name)}",
+    lines = [f".option temp={temp}", f".include {models(node_name, corner or 'tt')}",
              f".include {cells_path or cells(node_name)}",
              f"VDD vdd 0 {vdd}", f"VDD2 vdd2 0 {vdd}",
              f"VIN in 0 PWL(0 0 20p 0 25p {vdd} 220p {vdd} 225p 0)",

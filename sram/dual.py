@@ -5,6 +5,8 @@
     python3 -m sram.dual cases [JOBS=n]    every access, into build/sram/<node>/dual_ctl_128x128_pex.json
     python3 -m sram.dual char [JOBS=n]     timing and power for Liberty, into build/sram/<node>/char_128x128_tt.json
 
+In the typical corner; SRAM_CORNER=ss or ff in the environment for another (char_128x128_ss.json, _ff.json).
+
 128 rows by 128 columns: 512 words of 32 bits.
 """
 import json
@@ -34,10 +36,15 @@ def setup():
 def cases(n_jobs):
     D = setup()
     pex = port22.wires(ROWS, COLS)
-    jobs = [("tt", ROWS, COLS, name, dict(kw, over={"clk_tr": CLK_TR}, pex=pex)) for name, kw in D.cases(False)]
+    jobs = [(port22.CORNER, ROWS, COLS, name, dict(kw, over={"clk_tr": CLK_TR}, pex=pex)) for name, kw in D.cases(False)]
     with Pool(min(len(jobs), n_jobs)) as pool:
         res = pool.map(D.case, jobs, chunksize=1)
-    (D.OUT / f"dual_ctl_{ROWS}x{COLS}_pex.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    # one file for every corner (sram_dual_char.py reads its corner's cases from it): this corner's replaced
+    path = D.OUT / f"dual_ctl_{ROWS}x{COLS}_pex.json"
+    kept = [r for r in json.loads(path.read_text()) if r.get("corner") != port22.CORNER] if path.exists() else []
+    res = kept + res
+    path.write_text(json.dumps(res, indent=1, default=float) + "\n")
+    res = [r for r in res if r.get("corner") == port22.CORNER]
     for r in res:
         print(("ok    " if r["ok"] else "FAILED"), r["case"], {k: v for k, v in r.items() if k.endswith(("_ps", "_mv", "_fj")) or k == "error"})
     return all(r["ok"] for r in res)
@@ -47,7 +54,8 @@ def char(n_jobs):
     setup()
     import sram_dual_char as C
     C.SLEWS_PS, C.LOADS_FF = SLEWS_PS, LOADS_FF
-    sys.argv = ["sram_dual_char.py", str(ROWS), str(COLS), "tt", f"JOBS={n_jobs}"]
+    C.SCALE[port22.CORNER] = 2 if port22.SLOWER > 1 else 1
+    sys.argv = ["sram_dual_char.py", str(ROWS), str(COLS), port22.CORNER, f"JOBS={n_jobs}"]
     C.main()
 
 

@@ -1,0 +1,45 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO sub10_7nm_por
+  CLASS BLOCK ;
+  FOREIGN sub10_7nm_por 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 3.002 BY 3.078 ;
+  SYMMETRY X Y ;
+  PIN POR_N
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.1615 2.97 0.1805 3.078 ;
+    END
+  END POR_N
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 0.135 2.948 0.189 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M5 ;
+        RECT 0.054 2.889 2.948 2.943 ;
+    END
+  END VDD
+  OBS
+    LAYER M1 ;
+      RECT 0 0.189 3.002 2.889 ;
+    LAYER M2 ;
+      RECT 0 0.189 3.002 2.889 ;
+    LAYER M3 ;
+      RECT 0 0.189 3.002 2.889 ;
+  END
+END sub10_7nm_por
+
+END LIBRARY

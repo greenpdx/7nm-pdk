@@ -1,0 +1,243 @@
+{
+ "rings": [
+  2,
+  3
+ ],
+ "cell": "DLY_X1",
+ "conditions": {
+  "tt": [
+   {
+    "vdd": 0.65,
+    "temp": 25,
+    "ghz": 11.236523194993007,
+    "period_ps": 88.99549999999999,
+    "power_uw": 9.452592500000002
+   },
+   {
+    "vdd": 0.65,
+    "temp": 25,
+    "ghz": 7.615746011824207,
+    "period_ps": 131.3069,
+    "power_uw": 8.9679655
+   }
+  ],
+  "ss": [
+   {
+    "vdd": 0.585,
+    "temp": 100,
+    "ghz": 7.811114747618976,
+    "period_ps": 128.02270000000001,
+    "power_uw": 4.97153241
+   },
+   {
+    "vdd": 0.585,
+    "temp": 100,
+    "ghz": 5.283806454169584,
+    "period_ps": 189.2575,
+    "power_uw": 4.712318325
+   }
+  ],
+  "ff": [
+   {
+    "vdd": 0.715,
+    "temp": -40,
+    "ghz": 14.433950962095004,
+    "period_ps": 69.2811,
+    "power_uw": 15.808106600000002
+   },
+   {
+    "vdd": 0.715,
+    "temp": -40,
+    "ghz": 9.792065489333995,
+    "period_ps": 102.12349999999998,
+    "power_uw": 15.0507214
+   }
+  ],
+  "tt_n40c": [
+   {
+    "vdd": 0.65,
+    "temp": -40,
+    "ghz": 10.773876796409283,
+    "period_ps": 92.8171,
+    "power_uw": 9.0700935
+   },
+   {
+    "vdd": 0.65,
+    "temp": -40,
+    "ghz": 7.312913728094166,
+    "period_ps": 136.7444,
+    "power_uw": 8.608171
+   }
+  ],
+  "tt_125c": [
+   {
+    "vdd": 0.65,
+    "temp": 125,
+    "ghz": 12.164917351551512,
+    "period_ps": 82.20360000000001,
+    "power_uw": 10.353121999999999
+   },
+   {
+    "vdd": 0.65,
+    "temp": 125,
+    "ghz": 8.227683026865854,
+    "period_ps": 121.54090000000001,
+    "power_uw": 9.835371
+   }
+  ]
+ },
+ "cells": {
+  "NAND2_X1": 2,
+  "DLY_X1": 5,
+  "BUF_X2": 2
+ },
+ "devices": 116,
+ "cell_area_um2": 0.412452,
+ "ok": true,
+ "jitter": {
+  "gamma": 1.0,
+  "periods": 400,
+  "rows": [
+   {
+    "condition": "tt",
+    "ring": 0,
+    "noisy": true,
+    "periods": 457,
+    "period_ps": 87.69890581973898,
+    "sigma_fs": 268.0636842443958,
+    "g_slow_us": 12.140799999999999,
+    "g_fast_us": 54.83544,
+    "sigma_of_period": 0.0030566365878656253,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.0026633819267605718,
+      "shannon_bits": 0.4736551085477677,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.1704564433126766,
+      "shannon_bits": 0.9993011001781967,
+      "min_entropy_bits": 0.9378506291131751
+     }
+    }
+   },
+   {
+    "condition": "tt",
+    "ring": 1,
+    "noisy": true,
+    "periods": 462,
+    "period_ps": 129.99755934228875,
+    "sigma_fs": 308.60655234844523,
+    "g_slow_us": 12.140799999999999,
+    "g_fast_us": 54.83544,
+    "sigma_of_period": 0.002373941125585842,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.0010837888988571363,
+      "shannon_bits": 0.43978730829284207,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.06936248952685672,
+      "shannon_bits": 0.9621821406219346,
+      "min_entropy_bits": 0.5953031614811697
+     }
+    }
+   },
+   {
+    "condition": "ss",
+    "ring": 0,
+    "noisy": true,
+    "periods": 460,
+    "period_ps": 126.23260592374542,
+    "sigma_fs": 406.025833938754,
+    "g_slow_us": 4.836294,
+    "g_fast_us": 21.41078,
+    "sigma_of_period": 0.003216489360791823,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.0020489563160758723,
+      "shannon_bits": 0.46073169181926865,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.13113320422885583,
+      "shannon_bits": 0.9966991784545988,
+      "min_entropy_bits": 0.8681930436378108
+     }
+    }
+   },
+   {
+    "condition": "ss",
+    "ring": 1,
+    "noisy": true,
+    "periods": 465,
+    "period_ps": 187.50832496905952,
+    "sigma_fs": 438.41431666205415,
+    "g_slow_us": 4.836294,
+    "g_fast_us": 21.41078,
+    "sigma_of_period": 0.0023381058773491595,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.0007288661842876501,
+      "shannon_bits": 0.4318824762189325,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.04664743579440961,
+      "shannon_bits": 0.9072844838781352,
+      "min_entropy_bits": 0.4083083151302905
+     }
+    }
+   },
+   {
+    "condition": "ff",
+    "ring": 0,
+    "noisy": true,
+    "periods": 470,
+    "period_ps": 68.24585469549562,
+    "sigma_fs": 229.43640773639976,
+    "g_slow_us": 36.02201,
+    "g_fast_us": 141.84895,
+    "sigma_of_period": 0.0033619098003844486,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.004140338470501633,
+      "shannon_bits": 0.5034675803028752,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.2649816621121045,
+      "shannon_bits": 0.9999832599951697,
+      "min_entropy_bits": 0.9902046519136309
+     }
+    }
+   },
+   {
+    "condition": "ff",
+    "ring": 1,
+    "noisy": true,
+    "periods": 476,
+    "period_ps": 101.0605543200327,
+    "sigma_fs": 284.44739671448303,
+    "g_slow_us": 36.02201,
+    "g_fast_us": 141.84895,
+    "sigma_of_period": 0.002814623357533856,
+    "sampled": {
+     "every clock at 40 MHz": {
+      "q": 0.001959742032407594,
+      "shannon_bits": 0.4588290192664869,
+      "min_entropy_bits": -0.0
+     },
+     "every 64 clocks at 40 MHz": {
+      "q": 0.125423490074086,
+      "shannon_bits": 0.99586460905048,
+      "min_entropy_bits": 0.8532428833824278
+     }
+    }
+   }
+  ],
+  "without_noise_sigma_fs": 0.24591995400759664,
+  "ok": true
+ }
+}
