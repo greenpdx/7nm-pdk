@@ -3,8 +3,9 @@ NODE ?= 7nm
 TEMP ?= 25
 PY ?= python3
 JOBS ?= 12
+OPENROAD ?= openroad
 
-.PHONY: all tools physics parasitics models cells sizing char checks pdk demo clean
+.PHONY: all tools physics parasitics models cells sizing char checks pdk rcx demo clean
 
 all: physics parasitics models cells char checks pdk demo
 
@@ -37,6 +38,13 @@ checks:                      ## every cell's function; Liberty FO4 against ngspi
 
 pdk:                         ## Stage 7: pdk_$(NODE)/ with tech LEF, LEF, GDS, Liberty, SPICE, models
 	$(PY) -m pdk.package $(NODE)
+
+rcx:                         ## OpenRCX's rules: its patterns, the field solver's reference, the rules, a check
+	$(OPENROAD) -exit pdk/rcx/patterns.tcl
+	$(PY) pdk/rcx_reference.py pdk_$(NODE)/libs.tech/openrcx/stack.json build/rcx/patterns.def build/rcx/reference.spef --jobs $(JOBS)
+	$(OPENROAD) -exit pdk/rcx/rules.tcl
+	$(OPENROAD) -exit pdk/rcx/check.tcl
+	$(PY) pdk/check_rcx.py
 
 demo: pdk                    ## Stage 7: Yosys maps a 32-bit counter (and ptm22's demo); OpenSTA: area, Fmax
 	$(PY) -m pdk.check_sta $(NODE)

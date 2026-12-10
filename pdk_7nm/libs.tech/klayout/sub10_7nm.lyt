@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<technology>
+ <name>sub10_7nm</name>
+ <dbu>0.00025</dbu>
+ <layer-properties_file>sub10_7nm.lyp</layer-properties_file>
+ <add-other-layers>true</add-other-layers>
+</technology>

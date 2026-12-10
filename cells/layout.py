@@ -2,7 +2,7 @@
 
 Gates run vertically on the contacted gate pitch (CPP); a cell is a whole number of
 CPPs wide with half a dummy gate at each edge (diffusion break). M1 runs
-horizontally on its pitch; the cell is `cell_tracks` M1 pitches tall with VDD on
+horizontally on its pitch, with no pin on the track next to a rail; the cell is `cell_tracks` M1 pitches tall with VDD on
 top and VSS at the bottom. PMOS sheets sit in the upper half, NMOS in the lower.
 
 Usage: python3 -m cells.layout [node]   -> cells/<node>/cells.lef, cells/<node>/layout.json
@@ -21,8 +21,8 @@ HERE = Path(__file__).resolve().parent
 PLAN = {
     "INV_X1": {"cpp": 2, "pins": [("A", "INPUT", 2, 0, 1), ("Y", "OUTPUT", 3, 1, 2)], "nets": {}},
     # gates in order A B C D from the output end; one CPP per input plus the edge breaks
-    "NAND4_X1": {"cpp": 5, "pins": [("A", "INPUT", 1, 0, 1), ("B", "INPUT", 2, 1, 2), ("C", "INPUT", 1, 2, 3),
-                                    ("D", "INPUT", 2, 3, 4), ("Y", "OUTPUT", 4, 0, 4)], "nets": {}},
+    "NAND4_X1": {"cpp": 5, "pins": [("A", "INPUT", 2, 0, 1), ("B", "INPUT", 3, 1, 2), ("C", "INPUT", 2, 2, 3),
+                                    ("D", "INPUT", 3, 3, 4), ("Y", "OUTPUT", 4, 0, 4)], "nets": {}},
     # 24 devices: 7 inverters (1 CPP each) and 4 transmission gates (n and p gates differ: 2 CPP each),
     # plus 3 breaks. The clocks run along most of the cell.
     "DFF_X1": {"cpp": 18, "pins": [("CLK", "INPUT", 2, 0, 1), ("D", "INPUT", 3, 2, 3), ("Q", "OUTPUT", 3, 16, 17)],
@@ -63,11 +63,17 @@ def generic(spec, devices, nd, par):
             rects.append(("ACTIVE", cpp / 2, height * centre - active / 2, width - cpp / 2,
                           height * centre + active / 2, kind))
     pins, wires = {}, {}
-    # inputs spread along the cell on tracks 1 and 2, one column each; outputs along it on 4 and 3
+    # Inputs spread along the cell, one column each, on tracks 2 and 3; outputs along it
+    # on 4 and 3 (a cell with two outputs keeps its inputs on 2). No pin on the track
+    # next to a rail: M2 over neighbouring M1 tracks is closer than M2's spacing, so a
+    # pin there could not be reached where the power grid's via stack lands on the rail.
     k = len(spec.inputs)
+    free = tracks - 3 - len(spec.outputs)              # the tracks from 2 up to the outputs'
+    if free < 1:
+        raise ValueError(f"{spec.name}: {len(spec.outputs)} outputs leave its inputs no track")
     for i, pin in enumerate(spec.inputs):
         col = round(i * (n - 1) / (k - 1)) if k > 1 else 0
-        y = (1 + i % 2) * pitch
+        y = (2 + i % min(2, free)) * pitch
         x0, x1 = col * cpp + cpp / 4, (col + 1) * cpp - cpp / 4
         pins[pin] = {"direction": "INPUT", "rect": [x0, y - w_m1 / 2, x1, y + w_m1 / 2]}
         wires[pin] = x1 - x0
@@ -124,6 +130,19 @@ def cell(name, nd, par, sizing=None, spec=None, devices=None):
             "pins": pins, "wires": wires, "rects": rects}
 
 
+def apart(c, par):
+    """No two pins of a cell touch or come closer than M1's spacing: two that did
+    would be one net in the layout (HA_X1's and FA_X1's B once lay on SUM)."""
+    spacing = par["m1"]["pitch_nm"] - par["m1"]["width_nm"]
+    pins = list(c["pins"].items())
+    for i, (p, a) in enumerate(pins):
+        for q, b in pins[i + 1:]:
+            (ax0, ay0, ax1, ay1), (bx0, by0, bx1, by1) = a["rect"], b["rect"]
+            dx, dy = max(ax0 - bx1, bx0 - ax1, 0), max(ay0 - by1, by0 - ay1, 0)
+            if (dx * dx + dy * dy) ** 0.5 < spacing - 1e-6:
+                raise ValueError(f"{c['name']}: pins {p} and {q} are closer than M1's spacing")
+
+
 def lef(cells, nd, par):
     u = 1e-3                                              # nm -> um
     out = ["VERSION 5.8 ;", 'BUSBITCHARS "[]" ;', 'DIVIDERCHAR "/" ;', ""]
@@ -163,6 +182,7 @@ def build(node_name, names=None):
     for n in names or specs:
         _, geo = netlist.make(specs[n], nd, par, sizing)
         geo["kind"] = specs[n].kind
+        apart(geo, par)
         cells.append(geo)
     out = HERE / node_name
     out.mkdir(exist_ok=True)

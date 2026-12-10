@@ -1,0 +1,16 @@
+{
+ "version": 2,
+ "flow": "Classic",
+ "substituting_steps": {
+  "Magic.StreamOut": null,
+  "KLayout.XOR": null,
+  "Checker.XOR": null,
+  "Magic.WriteLEF": null,
+  "Odb.CheckDesignAntennaProperties": null,
+  "Magic.DRC": null,
+  "Checker.MagicDRC": null,
+  "KLayout.DRC": null,
+  "Checker.KLayoutDRC": null,
+  "OpenROAD.IRDropReport": null
+ }
+}
