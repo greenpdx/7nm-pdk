@@ -13,7 +13,9 @@
   },
   "devices": 664,
   "corners": [
-   "tt"
+   "tt",
+   "ss",
+   "ff"
   ],
   "about": "a ring oscillator and a divider by 1024: a reference clock near 1 MHz"
  },
@@ -48,7 +50,9 @@
   },
   "devices": 1194,
   "corners": [
-   "tt"
+   "tt",
+   "ss",
+   "ff"
   ],
   "about": "a ring oscillator whose speed CODE sets, and a divider by 32"
  },
@@ -87,7 +91,9 @@
   },
   "devices": 1884,
   "corners": [
-   "tt"
+   "tt",
+   "ss",
+   "ff"
   ],
   "about": "128 electrical fuses, read one bit at a time, programmed one bit at a time from the VQPS supply"
  }

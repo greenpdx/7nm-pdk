@@ -265,7 +265,7 @@ def finish(text, slews, clocks):
         values = [float(v) for v in match.group(2).replace("\\", "").replace("\n", "").split(",")]
         for real in (slews, clocks):
             given = [s * RAMP for s in real]
-            if len(values) == len(given) and all(abs(v - g) <= 1e-9 + 1e-4 * g for v, g in zip(values, given)):
+            if len(values) == len(given) and all(abs(v - g) <= 6e-7 + 1e-4 * g for v, g in zip(values, given)):   # lctime prints six decimals of a ns
                 return f'{match.group(1)}"{numbers(real)}"'
         return match.group(0)
     return re.sub(r'(index_\d \(\s*\\?\s*)"([^"]+)"', index, text)

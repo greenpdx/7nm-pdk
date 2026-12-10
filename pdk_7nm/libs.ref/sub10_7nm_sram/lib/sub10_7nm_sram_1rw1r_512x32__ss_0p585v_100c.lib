@@ -1,0 +1,349 @@
+/* sub10_7nm_sram_1rw1r_512x32: 512 words x 32 bits, a read/write port and a read port on one clock; sub10 7nm, a
+   predictive process that no fab makes. The 22 nm macro's circuits (ptm22-pdk) on this node's transistors
+   and wires, the whole macro simulated (sram/dual.py). No layout: the wires are the 22 nm layout's, scaled.
+   Leakage: {'array': 8211.4, 'row_drivers': 2141.0, 'control': 434.7, 'groups': 329.3} nW. */
+library (sub10_7nm_sram_1rw1r_512x32__ss_0p585v_100c) {
+  delay_model : table_lookup ;
+  technology (cmos) ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  pulling_resistance_unit : "1kohm" ;
+  leakage_power_unit : "1nW" ;
+  capacitive_load_unit (1, pf) ;
+  nom_process : 1 ;
+  nom_voltage : 0.585 ;
+  nom_temperature : 100 ;
+  voltage_map (VDD, 0.585) ;
+  voltage_map (VSS, 0) ;
+  input_threshold_pct_rise : 50 ;
+  input_threshold_pct_fall : 50 ;
+  output_threshold_pct_rise : 50 ;
+  output_threshold_pct_fall : 50 ;
+  slew_lower_threshold_pct_rise : 20 ;
+  slew_lower_threshold_pct_fall : 20 ;
+  slew_upper_threshold_pct_rise : 80 ;
+  slew_upper_threshold_pct_fall : 80 ;
+  slew_derate_from_library : 1 ;
+  operating_conditions (ss_0p585v_100c) {
+    process : 1 ;
+    voltage : 0.585 ;
+    temperature : 100 ;
+    tree_type : balanced_tree ;
+  }
+  default_operating_conditions : ss_0p585v_100c ;
+  lu_table_template (sram_delay) {
+    variable_1 : input_net_transition ;
+    variable_2 : total_output_net_capacitance ;
+    index_1 ("0.00500, 0.02000, 0.06000") ;
+    index_2 ("0.00050, 0.00200, 0.00800") ;
+  }
+  lu_table_template (sram_constraint) {
+    variable_1 : constrained_pin_transition ;
+    variable_2 : related_pin_transition ;
+    index_1 ("0.00500, 0.02000, 0.06000") ;
+    index_2 ("0.00500, 0.02000, 0.06000") ;
+  }
+  type (bus_4) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 4 ;
+    bit_from : 3 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (bus_9) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 9 ;
+    bit_from : 8 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (bus_32) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 32 ;
+    bit_from : 31 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  cell (sub10_7nm_sram_1rw1r_512x32) {
+    area : 924.250 ;
+    interface_timing : true ;
+    dont_use : true ;
+    dont_touch : true ;
+    cell_leakage_power : 11116.4 ;
+    pg_pin (VDD) { voltage_name : VDD ; pg_type : primary_power ; }
+    pg_pin (VSS) { voltage_name : VSS ; pg_type : primary_ground ; }
+    pin (CLK) {
+      direction : input ;
+      clock : true ;
+      capacitance : 0.001766 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      min_period : 0.35960 ;
+      min_pulse_width_high : 0.03140 ;
+      min_pulse_width_low : 0.03760 ;
+      internal_power () {
+        when : "EN0 & WE0 & !EN1" ;
+        rise_power (scalar) { values ("0.1688") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+      internal_power () {
+        when : "EN0 & !WE0 & !EN1" ;
+        rise_power (scalar) { values ("0.1243") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+      internal_power () {
+        when : "!EN0 & EN1" ;
+        rise_power (scalar) { values ("0.1177") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+      internal_power () {
+        when : "EN0 & WE0 & EN1" ;
+        rise_power (scalar) { values ("0.2865") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+      internal_power () {
+        when : "EN0 & !WE0 & EN1" ;
+        rise_power (scalar) { values ("0.2420") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+    }
+    pin (EN0) {
+      direction : input ;
+      capacitance : 0.000363 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01910, -0.02710, -0.04730", "-0.01360, -0.02000, -0.04070", "0.00240, -0.00550, -0.02460") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00300, -0.01070, -0.02840", "0.00300, -0.00310, -0.02120", "0.01240, 0.00560, -0.00770") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00770, 0.01470, 0.03410", "0.00120, 0.00810, 0.02570", "-0.00470, 0.00160, 0.01650") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.02380, 0.03100, 0.05120", "0.01780, 0.02500, 0.04520", "0.00640, 0.01380, 0.03230") ;
+        }
+      }
+    }
+    pin (WE0) {
+      direction : input ;
+      capacitance : 0.000363 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01910, -0.02710, -0.04730", "-0.01360, -0.02000, -0.04070", "0.00240, -0.00550, -0.02460") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00300, -0.01070, -0.02840", "0.00300, -0.00310, -0.02120", "0.01240, 0.00560, -0.00770") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00770, 0.01470, 0.03410", "0.00120, 0.00810, 0.02570", "-0.00470, 0.00160, 0.01650") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.02380, 0.03100, 0.05120", "0.01780, 0.02500, 0.04520", "0.00640, 0.01380, 0.03230") ;
+        }
+      }
+    }
+    bus (WM0) {
+      bus_type : bus_4 ;
+      direction : input ;
+      capacitance : 0.000268 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01910, -0.02710, -0.04730", "-0.01360, -0.02000, -0.04070", "0.00240, -0.00550, -0.02460") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00300, -0.01070, -0.02840", "0.00300, -0.00310, -0.02120", "0.01240, 0.00560, -0.00770") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00770, 0.01470, 0.03410", "0.00120, 0.00810, 0.02570", "-0.00470, 0.00160, 0.01650") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.02380, 0.03100, 0.05120", "0.01780, 0.02500, 0.04520", "0.00640, 0.01380, 0.03230") ;
+        }
+      }
+    }
+    bus (A0) {
+      bus_type : bus_9 ;
+      direction : input ;
+      capacitance : 0.000363 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01910, -0.02710, -0.04730", "-0.01360, -0.02000, -0.04070", "0.00240, -0.00550, -0.02460") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00300, -0.01070, -0.02840", "0.00300, -0.00310, -0.02120", "0.01240, 0.00560, -0.00770") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00770, 0.01470, 0.03410", "0.00120, 0.00810, 0.02570", "-0.00470, 0.00160, 0.01650") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.02380, 0.03100, 0.05120", "0.01780, 0.02500, 0.04520", "0.00640, 0.01380, 0.03230") ;
+        }
+      }
+    }
+    bus (DIN0) {
+      bus_type : bus_32 ;
+      direction : input ;
+      capacitance : 0.000223 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01550, -0.02350, -0.03980", "-0.00990, -0.01620, -0.03290", "0.00240, -0.00450, -0.02040") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.01730, -0.02350, -0.04360", "-0.00990, -0.01620, -0.03680", "0.00440, -0.00350, -0.02040") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.01850, 0.02740, 0.04740", "0.01220, 0.01940, 0.03940", "-0.00060, 0.00660, 0.02390") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.01850, 0.02560, 0.04170", "0.01220, 0.01940, 0.03550", "0.00040, 0.00770, 0.02290") ;
+        }
+      }
+    }
+    bus (DOUT0) {
+      bus_type : bus_32 ;
+      direction : output ;
+      max_capacitance : 0.00800 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : rising_edge ;
+        timing_sense : non_unate ;
+        cell_rise (sram_delay) {
+          values ("0.20830, 0.21500, 0.24170", "0.21480, 0.22150, 0.24820", "0.22910, 0.23570, 0.26240") ;
+        }
+        rise_transition (sram_delay) {
+          values ("0.00500, 0.01350, 0.04910", "0.00500, 0.01350, 0.04910", "0.00500, 0.01350, 0.04910") ;
+        }
+        cell_fall (sram_delay) {
+          values ("0.21370, 0.22250, 0.25690", "0.22020, 0.22900, 0.26340", "0.23450, 0.24320, 0.27760") ;
+        }
+        fall_transition (sram_delay) {
+          values ("0.00630, 0.01740, 0.06260", "0.00630, 0.01740, 0.06260", "0.00630, 0.01740, 0.06260") ;
+        }
+      }
+    }
+    pin (EN1) {
+      direction : input ;
+      capacitance : 0.000341 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01010, -0.01800, -0.03790", "-0.00440, -0.01060, -0.03090", "0.01040, 0.00260, -0.01620") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00120, -0.00710, -0.02270", "0.00480, -0.00120, -0.01530", "0.01440, 0.00870, -0.00250") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00420, 0.01110, 0.02650", "-0.00250, 0.00440, 0.01980", "-0.00770, -0.00150, 0.01020") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.01310, 0.02200, 0.04170", "0.00850, 0.01560, 0.03550", "-0.00170, 0.00560, 0.02390") ;
+        }
+      }
+    }
+    bus (A1) {
+      bus_type : bus_9 ;
+      direction : input ;
+      capacitance : 0.000341 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (sram_constraint) {
+          values ("-0.01010, -0.01800, -0.03790", "-0.00440, -0.01060, -0.03090", "0.01040, 0.00260, -0.01620") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("-0.00120, -0.00710, -0.02270", "0.00480, -0.00120, -0.01530", "0.01440, 0.00870, -0.00250") ;
+        }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (sram_constraint) {
+          values ("0.00420, 0.01110, 0.02650", "-0.00250, 0.00440, 0.01980", "-0.00770, -0.00150, 0.01020") ;
+        }
+        fall_constraint (sram_constraint) {
+          values ("0.01310, 0.02200, 0.04170", "0.00850, 0.01560, 0.03550", "-0.00170, 0.00560, 0.02390") ;
+        }
+      }
+    }
+    bus (DOUT1) {
+      bus_type : bus_32 ;
+      direction : output ;
+      max_capacitance : 0.00800 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : rising_edge ;
+        timing_sense : non_unate ;
+        cell_rise (sram_delay) {
+          values ("0.20400, 0.21070, 0.23740", "0.21050, 0.21720, 0.24390", "0.22380, 0.23050, 0.25720") ;
+        }
+        rise_transition (sram_delay) {
+          values ("0.00490, 0.01350, 0.04900", "0.00490, 0.01350, 0.04900", "0.00490, 0.01350, 0.04900") ;
+        }
+        cell_fall (sram_delay) {
+          values ("0.20940, 0.21820, 0.25260", "0.21590, 0.22470, 0.25910", "0.22920, 0.23790, 0.27240") ;
+        }
+        fall_transition (sram_delay) {
+          values ("0.00630, 0.01740, 0.06250", "0.00630, 0.01740, 0.06250", "0.00630, 0.01740, 0.06250") ;
+        }
+      }
+    }
+  }
+}
