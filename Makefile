@@ -7,7 +7,7 @@ PY ?= python3
 JOBS ?= 12
 OPENROAD ?= openroad
 
-.PHONY: all tools physics parasitics models cells sizing char checks macros sram pdk drc rcx demo clean
+.PHONY: all tools physics parasitics models cells sizing char checks macros sram sram-native pdk drc rcx demo clean
 
 all: physics parasitics models cells char checks macros pdk drc demo
 
@@ -54,6 +54,17 @@ sram:                        ## the memory macro in each corner: every access, t
 	for c in $(CORNERS); do SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.dual cases JOBS=$(JOBS) || exit 1; \
 	  SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.dual char JOBS=$(JOBS) || exit 1; done
 	$(PY) -m sram.views
+
+sram-native:                 ## the memory drawn on this node from scratch: the cell array and the periphery's blocks checked, the 512 x 32 placed, routed and checked (rules, layout against netlist, layouts broken on purpose, supply drop), an extracted macro simulated and every access, timing and power from the extracted wires in each corner, then its views beside the scaled macro's (needs ptm22-pdk; many hours; not part of all)
+	$(PY) -m sram.check 8 8 pairs
+	$(PY) -m sram.periphery
+	OMP_NUM_THREADS=1 $(PY) -m sram.macro
+	OMP_NUM_THREADS=1 $(PY) -m sram.native wires
+	for c in $(CORNERS); do SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.check_array || exit 1; \
+	  SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.check_macro || exit 1; \
+	  SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.native cases JOBS=$(JOBS) || exit 1; \
+	  SRAM_CORNER=$$c OMP_NUM_THREADS=1 $(PY) -m sram.native char JOBS=$(JOBS) || exit 1; done
+	$(PY) -m sram.views_native
 
 pdk:                         ## Stage 7: pdk_$(NODE)/ with tech LEF, LEF, GDS, Liberty, SPICE, models
 	$(PY) -m pdk.package $(NODE)
