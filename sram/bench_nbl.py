@@ -2,7 +2,8 @@
 a: control's WEN1/WENB inverters 2x/3x, a local buffer per byte at the data bits.
 b: negative bitline: the group's write pull-downs' sources on VNEG, a switch to VSS, a boost capacitor
    CB from VNEG to KICK; KICK = NOR(WG, WGB) through two inverters (falls ~3 gates after the drive).
-c: both. Options: CB (fF), BL2 (the bitline at 256 rows: R, C and its cells doubled)."""
+c: both. Options: CB (fF), BL (the bitline's length against 128 rows: 0 or 1 as 128, 2 as 256 rows, h as
+64 rows and q as 32, a local bitline of a hierarchical column; R, C and its cells scaled the same)."""
 import json
 import os
 import re
@@ -12,6 +13,7 @@ from multiprocessing import Pool
 import numpy as np
 
 CB_FF = 1.5
+BL_SCALE = {"False": 1, "0": 1, "True": 2, "1": 2, "2": 2, "h": 0.5, "q": 0.25}     # rows / 128
 PROBES = ["WBL0", "WBLB0", "WBL128", "WBLB128", "WD", "WDB", "xg0.vneg", "xg0.kick", "WG", "WGB", "PREB", "WT0", "WT128", "xt.q", "xt.qb", "wenbl", "wenb3_8"]
 
 
@@ -76,13 +78,14 @@ def job1(j):
             break
         except ValueError:
             time.sleep(1)
-    if bl2:
+    bl = BL_SCALE[str(bl2)]
+    if bl != 1:
         for k, v in pex.items():
             if isinstance(v, dict) and k[:2] == "BL" and k[2:].lstrip("B").isdigit():
-                v["r_ohm"] *= 2
-                v["c_ff"] *= 2
-        S.C_CELL_BL *= 2        # the column's cells' contacts, twice as many
-    p = D.OUT / f"dbg_pex_{tag}_{name}_{cb}_{int(bl2)}.json"
+                v["r_ohm"] *= bl
+                v["c_ff"] *= bl
+        S.C_CELL_BL *= bl       # the column's cells' contacts, scaled with the rows
+    p = D.OUT / f"dbg_pex_{tag}_{name}_{cb}_{bl2}.json"
     p.write_text(json.dumps(pex))
     run = D.run
 
@@ -134,7 +137,7 @@ if __name__ == "__main__":
     for a in sys.argv[2:]:
         tag, name, cb, bl2 = a.split(":")
         jobs.setdefault(which, []).append((tag, name, {"p0_write0": W0, "p0_write1": W1, "p0_read0": dict(op0="read", value=0),
-                                                     "p0_read1": dict(op0="read", value=1)}[name], float(cb), bl2 == "1"))
+                                                     "p0_read1": dict(op0="read", value=1)}[name], float(cb), bl2))
     js = jobs[which]
     with Pool(len(js), maxtasksperchild=1) as pool:
         out = pool.map(job, js, chunksize=1)
