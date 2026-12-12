@@ -27,7 +27,7 @@ from multiprocessing import Pool
 import numpy as np
 
 CB_FF = 1.5
-BL_SCALE = {"False": 1, "0": 1, "True": 2, "1": 2, "2": 2, "h": 0.5, "q": 0.25}     # rows / 128
+BL_SCALE = {"False": 1, "0": 1, "1": 1, "True": 2, "2": 2, "h": 0.5, "q": 0.25}     # rows / 128 (True: the old BL2 flag)
 PROBES = ["WBL0", "WBLB0", "WBL128", "WBLB128", "WD", "WDB", "xg0.vneg", "xg0.kick", "WG", "WGB", "PREB", "WT0", "WT128", "xt.q", "xt.qb", "wenbl", "wenb3_8"]
 
 
@@ -185,7 +185,7 @@ def job1(j):
                     w = float(re.search(r" w=([\d.]+)n", line).group(1))
                     blk[i] = line + f" delvto={sk / math.sqrt(2) * port22.sigma_vth(w):.5f}"
                     n_cell += 1
-            deck = deck[:a] + "\n".join(blk) + deck[b:]
+            deck = deck[:a] + "\n".join(blk) + "\n" + deck[b:]       # .ends on its own line
             a = deck.index(".subckt grp ")
             b = deck.index(".ends", a)
             blk = deck[a:b].splitlines()
@@ -197,7 +197,7 @@ def job1(j):
                     w = float(re.search(r" w=([\d.]+)n", line).group(1))
                     blk[i] = line + f" delvto={sk * math.sqrt(2) * port22.sigma_vth(w):.5f}"
                     n_sa += 1
-            deck = deck[:a] + "\n".join(blk) + deck[b:]
+            deck = deck[:a] + "\n".join(blk) + "\n" + deck[b:]       # .ends on its own line
             assert n_cell == 2 and n_sa == 1, (n_cell, n_sa)
             print("3sigma:", name, "cell devices", n_cell, "amp", dev, flush=True)
         spice_opts = os.environ.get("SPICE_OPTS", "")
