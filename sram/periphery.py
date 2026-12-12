@@ -130,16 +130,61 @@ def databit(name=f"{C.LIB}_databit"):
 
 
 PRE, EQ, RMUX, WMUX = sheet(540), sheet(270), sheet(270), sheet(350 * WRITE_DRIVE)    # (the write NMOS: see native_logic)
+# Write-through precharge (port 0): a PMOS from VDD onto each bitline, on while the column is written and
+# its write driver pulls the other bitline down, and its gate's NAND2 (sizes as the bench's, sram/bench_nbl.py).
+HOLD, HOLD_NP, HOLD_NN = sheet(540), sheet(270), sheet(360)
 # The column block's gate columns (its M2 tracks): what the macro's lines up the array's side meet there.
-MUX_COLS = 16
-MUX_M2 = {"RSB": (1, 2, 3, 4), "MO": 5, "PREB": 6, "MOB": 7, "WSEL": (8, 9, 10, 11), "WD": 12, "WDB": 13, "VDD": 14, "VSS": 15}
-MUX_TRACK = {"MO": 3, "PREB": 5, "RSB": 7, "WSEL": 7, "MOB": 9, "WD": 1, "WDB": 11, "VDD": (6,), "VSS": (4, 8)}
+MUX_COLS = 26
+MUX_M2 = {"RSB": (1, 2, 3, 4), "MO": 5, "PREB": 6, "MOB": 7, "WSEL": (8, 9, 10, 11), "WD": 12, "WDB": 13, "VDD": 14, "VSS": 15,
+          "WGB": 20, "WG": 25}
+MUX_TRACK = {"MO": 3, "PREB": 5, "RSB": 7, "WSEL": (7, 5), "MOB": 9, "WD": 1, "WDB": 11, "VDD": (6,), "VSS": (4, 8),
+             "WGB": 7, "WG": 7}
+
+
+def through(b, wsel_col):
+    """Write-through precharge in a port 0 column block, gate columns 16 to 25: while the column is written
+    (WSEL high), the bitline its write driver leaves high is held at VDD by a PMOS, so the cell's read
+    current cannot pull it down before the driver's side wins. BL is held when WGB (the driver of WDB) is on,
+    BLB when WG is: HL = NAND(WSEL, WGB) on the hold PMOS of BL, HR = NAND(WSEL, WG) on that of BLB. The hold
+    is switched by the write data, not by the bitlines, so it never fights the driver and cannot latch the
+    wrong way. Half-selected columns (WSEL low) and reads are untouched.
+
+    Left (BL, under the VDD rail):  NAND PMOS 16 and 17, hold PMOS 18 on the rail's strip; NAND NMOS 16 and 17
+    on track 3. HL is on track 1 (the NMOS's output) and track 9 (the PMOS's, and the hold's gate), joined by
+    M2 in column 19. Right (BLB, over it): hold PMOS 21, NAND PMOS 22 and 23; NAND NMOS 22 and 23 on track 9;
+    HR on tracks 3 and 11, joined in column 24. WGB comes in on track 7 under its line (column 20), WG on
+    track 7 under its own (column 25); WSEL on track 5 from its line, wsel_col, to both NANDs. Nothing new
+    goes past tracks 1 and 11: the bits' blocks meet mirrored, edge to edge."""
+    b.strip("lp", "p", 6, HOLD)
+    b.strip("ln", "n", 3, HOLD_NN)
+    b.mos("lp", 16, "WSEL", "VDD", "HL", HOLD_NP, gt=5, at=6, bt=9)
+    b.mos("lp", 17, "WGB", "HL", "VDD", HOLD_NP, gt=7, at=9, bt=6)
+    b.mos("lp", 18, "HL", "VDD", "BL", gt=9, at=6, bt=2)
+    b.mos("ln", 16, "WSEL", "HL", "xl", gt=5, at=1)
+    b.mos("ln", 17, "WGB", "xl", "VSS", gt=7, bt=4)
+    b.strip("rp", "p", 6, HOLD)
+    b.strip("rn", "n", 9, HOLD_NN)
+    b.mos("rp", 21, "HR", "BLB", "VDD", gt=3, at=10, bt=6)
+    b.mos("rp", 22, "WSEL", "VDD", "HR", HOLD_NP, gt=5, at=6, bt=3)
+    b.mos("rp", 23, "WG", "HR", "VDD", HOLD_NP, gt=7, at=3, bt=6)
+    b.mos("rn", 22, "WSEL", "HR", "xr", gt=5, at=11)
+    b.mos("rn", 23, "WG", "xr", "VSS", gt=7, bt=8)
+    b.wire("HL", 1, x0=lx(16) - PAD, x1=gx(19) + PAD)
+    b.wire("HL", 9, x0=lx(17) - PAD, x1=gx(19) + PAD)
+    b.jump("HL", 19, [1, 9])
+    b.wire("HR", 3, x0=gx(21) - PAD, x1=gx(24) + PAD)
+    b.wire("HR", 11, x0=lx(22) - PAD, x1=gx(24) + PAD)
+    b.jump("HR", 24, [3, 11])
+    b.wire("WGB", 7, x0=gx(17) - PAD, x1=gx(MUX_M2["WGB"]) + PAD)
+    b.wire("WG", 7, x0=gx(23) - PAD, x1=gx(MUX_M2["WG"]) + PAD)
+    b.wire("WSEL", 5, x0=gx(wsel_col) - PAD, x1=gx(22) + PAD)
 
 
 def colmux(port, sel, name=None):
     """One bit's column circuit on one port, as high as the cell and on its tracks, the array to its right:
     the bitlines' two precharge PMOS and the one between them, the two PMOS onto the group's read lines
-    (MO, MOB), and for port 0 the two NMOS from its write lines (WD, WDB). Port 0's bitlines are the cell's
+    (MO, MOB), and for port 0 the two NMOS from its write lines (WD, WDB) and the write-through precharge
+    (through: two hold PMOS and their NAND2s, on the group's WG and WGB). Port 0's bitlines are the cell's
     BL and BLB, port 1's RBL and RBLB. sel: which of the group's four select lines this bit's gates are on.
     The lines up the array's side are M2 over the block's gate columns (MUX_M2); the block has their V1."""
     b = Block(name or f"{C.LIB}_colmux{port}_{sel}", MUX_COLS, C.TRACKS)
@@ -159,7 +204,8 @@ def colmux(port, sel, name=None):
         b.wire("WSEL", 7, x0=gx(8) - PAD, x1=gx(11) + PAD)
         b.wire("WD", 1, x1=gx(12) + PAD)
         b.wire("WDB", 11, x1=gx(13) + PAD)
-        nets += ["WSEL", "WD", "WDB"]
+        nets += ["WSEL", "WD", "WDB", "WG", "WGB"]
+        through(b, MUX_M2["WSEL"][sel])
     for t in (4, 8):
         b.wire("VSS", t, x0=-PAD, x1=b.w + PAD)
     b.wire("VDD", 6, x0=-PAD, x1=b.w + PAD)

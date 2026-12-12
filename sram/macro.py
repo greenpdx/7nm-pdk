@@ -375,9 +375,10 @@ class Macro:
             ksel = gj % GROUP
             bl = ("BL", "BLB") if p == 0 else ("RBL", "RBLB")
             nets = {"BL": f"{bl[0]}{gj}", "BLB": f"{bl[1]}{gj}", "MO": f"{x}MO{gg}", "MOB": f"{x}MOB{gg}", "PREB": f"{x}PREB",
-                    "RSB": f"{x}RSB{ksel}", "WSEL": f"WSEL{ksel}", "WD": f"WD{gg}", "WDB": f"WDB{gg}", "VDD": "VDD", "VSS": "VSS"}
+                    "RSB": f"{x}RSB{ksel}", "WSEL": f"WSEL{ksel}", "WD": f"WD{gg}", "WDB": f"WDB{gg}", "VDD": "VDD", "VSS": "VSS",
+                    "WG": f"WG{gg}", "WGB": f"WGB{gg}"}
             at = self.place(blocks[k], self.mux_x, j * H, False, j % 2 == 1, f"M{p}_{gj}", nets)
-            for net in ("MO", "MOB", "WD", "WDB"):
+            for net in ("MO", "MOB", "WD", "WDB") + (("WG", "WGB") if p == 0 else ()):
                 ys[(j, net)] = at(0, PF.MUX_TRACK[net])[1]
         sel = (lambda k: k) if p == 0 else (lambda k: GROUP - 1 - k)
         s.mux = {f"{x}PREB": lx(PF.MUX_M2["PREB"]), "VDD": lx(PF.MUX_M2["VDD"]), "VSS": lx(PF.MUX_M2["VSS"])}
@@ -390,7 +391,8 @@ class Macro:
         s.group_lines = {}
         for g in range(self.width):
             gg = Gr(g)
-            for pin in ("MO", "MOB") + (("WD", "WDB") if p == 0 else ()):
+            # port 0's WG and WGB too: the write-through precharge's NAND gates (sram/periphery.py, through)
+            for pin in ("MO", "MOB") + (("WD", "WDB", "WG", "WGB") if p == 0 else ()):
                 yy = [ys[(j, pin)] for j in range(g * GROUP, (g + 1) * GROUP)]
                 net = f"{x}{pin}{gg}" if pin.startswith("MO") else f"{pin}{gg}"
                 self.draw([self.m2(lx(PF.MUX_M2[pin]), min(yy), max(yy), net)])
