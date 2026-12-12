@@ -123,7 +123,7 @@ def job1(j):
                 v["r_ohm"] *= bl
                 v["c_ff"] *= bl
         S.C_CELL_BL *= bl       # the column's cells' contacts, scaled with the rows
-    p = D.OUT / f"dbg_pex_{tag}_{name}_{cb}_{bl2}.json"
+    p = D.OUT / f"dbg_pex_{port22.CORNER}_{tag}_{name}_{cb}_{bl2}_{os.getpid()}.json"     # one per run: runs side by side
     p.write_text(json.dumps(pex))
     run = D.run
 
@@ -160,6 +160,11 @@ def job1(j):
             deck = "\n".join(out)
             deck = deck.replace("\n.ic ", "\ncfix_wd WD 0 0.2f\ncfix_wdb WDB 0 0.2f\n.ic ", 1)
             print("simfix: sources", nsrc, "| head", port22.HEAD.splitlines()[0][:160], flush=True)
+        # the drawn group's read-line precharge (sram/periphery.py, group): two PMOS hold MO and MOB at VDD while
+        # PREB is low. The 22 nm group netlist has none, and a read line left low pulls its bitline down when the
+        # column's read select opens: the read then starts the wrong way (130 mV at ff).
+        assert "\nxg0 MO MOB " in deck
+        deck = deck.replace("\n.ic ", "\nMPMO MO PREB VDD VDD ptm22_pfet w=135n l=22n\nMPMOB MOB PREB VDD VDD ptm22_pfet w=135n l=22n\n.ic ", 1)
         if "w" in opts:      # write-through precharge: the selected column's high side held at VDD during the write
             P, N = "ptm22_pfet", "ptm22_nfet"
             hold = []
