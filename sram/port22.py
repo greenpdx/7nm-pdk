@@ -129,7 +129,8 @@ def run(args, *a, **kw):
         if _C["temp"] < 0:      # cold, ngspice finds no starting point with the tools' own shunt (see char/spice.py)
             text = text.replace("option rshunt=1e12", "option rshunt=" + os.environ.get("SRAM_SHUNT", "1e9"))
         deck.write_text(text)
-        (deck.parent / ".spiceinit").write_text(f"osdi {OSDI}\n")
+        # one thread: this .spiceinit replaces the user's, and the system's spinit sets 8
+        (deck.parent / ".spiceinit").write_text(f"set num_threads=1\nosdi {OSDI}\n")
         kw.setdefault("cwd", str(deck.parent))
         if os.environ.get("SRAM7_KEEP"):
             Path(os.environ["SRAM7_KEEP"]).write_text(deck.read_text())
