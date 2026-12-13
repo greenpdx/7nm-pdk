@@ -11,8 +11,10 @@ the bank's address bits are A0_9 (and A0_10) for port 0, A1_9 (and A1_10) for po
 As in the bank, port 0 is drawn below and to the left, port 1 the same turned half a turn; for one port,
 in its own frame:
   below      the address and control lines across under the banks on M3 (the clock on M6 over its M3
-             track, a stack down at each of its pins), each bank's pins joined to them by M2, the
-             macro's pins under the first bank; under them the port's bank control
+             track, a stack down at each of its pins; from 4 banks on, every line all the banks share,
+             the clock with them, on M6 tracks of its own, M4 from each pin's M3 track to it), each
+             bank's pins joined to them by M2, the macro's pins under the first bank; under them the
+             port's bank control
              (sram/bank.py, bankctl), its bank enables to each bank's enable pin and its select lines
              to the column at the left
   left       the column: for every data bit an output mux (sram/bank.py, outmux) between the banks'
@@ -25,6 +27,7 @@ which the bank control's own stripes meet too; every stripe is a supply pin.
 The netlist is the bank's (the bank a subcircuit) and the blocks', written by the same calls that place
 them; sram/check.py checks the whole as it does the bank.
 """
+import os
 import sys
 import time
 
@@ -44,6 +47,7 @@ EDGE = 1500.0                   # nm: a bank's shapes this near its sides go int
 MUX_T0 = 8                      # the output mux's lowest track in its data bit's 52
 DIN_T, DOUT_T = 1, 3            # the bank's data pins' tracks in a data bit's 52 (port 1's turned: the same in its frame)
 DIN_X, DOUT_X = 162.0, 81.0     # a channel's M4 for a bank's data input and output: this far out from the bank's side
+UPPER_BANKS = 4                 # from this many banks on, the lines all the banks share cross them on M6 (strip_plan)
 
 
 class Banked(M.Macro):
@@ -82,8 +86,10 @@ class Banked(M.Macro):
         and put back on each bank's place under the macro's names; the banks placed; their shapes near
         their sides entered in the register."""
         db, bk, ly = self.db, self.bk, self.ly
-        path = bk.gds(C.OUT / f"{bk.name}_bank.gds")
+        # this build's own copy (another banked build may be writing its own at the same time), gone once read
+        path = bk.gds(C.OUT / f"{bk.name}_bank.{os.getpid()}.gds")
         ly.read(str(path))
+        path.unlink()
         cell = ly.cell(bk.name)
         texts = []
         for lname, num in C.GDS.items():
@@ -284,7 +290,25 @@ class Banked(M.Macro):
         order = sorted(terms, key=lambda nm: (nm.startswith(("S", "E")) or nm == "CLK", nm))
         y_t = {net: y_e - (2 + i) * MP for i, net in enumerate(order)}
         y_bc = min(y_t.values()) - MP / 2 - MP - bc.h
-        return {"terms": terms, "y": y_t, "x_bc": x_bc, "y_bc": y_bc, "nets": nets, "need": y_e - (y_bc - 2 * MP)}
+        need = y_e - (y_bc - 2 * MP)
+        # From UPPER_BANKS banks on, every line that reaches all the banks from the macro's pin (the address bits
+        # the banks share, WE0, WM0, the clock) crosses them on M6, each on its own M6 track (108 nm apart, down
+        # from the banks' side, none where its M5 pad would meet the bank control's M5 stripes); the strip as
+        # high as they need.
+        y6 = {}
+        if n >= UPPER_BANKS:
+            rails = (y_bc + ty(0), y_bc + ty(bc.tracks - 1))
+            near = STRIPE_W / 2 + M.SPACE["M5"] + M.METAL_PAD["M5"][1] / 2
+            y = y_e - M6P / 2
+            up = [nm for nm, ts in terms.items() if nm == "CLK" or any(kind == "through" for kind, _ in ts)]
+            # the clock on the track nearest the banks (the shortest M4 from its M3 track at every bank), then the
+            # others in their M3 tracks' order
+            for net in sorted(up, key=lambda nm: (nm != "CLK", -y_t[nm])):
+                while any(abs(y - r) < near for r in rails):
+                    y -= M6P
+                y6[net], y = y, y - M6P
+            need = max(need, y_e - (min(y6.values()) - M6P / 2))
+        return {"terms": terms, "y": y_t, "y6": y6, "x_bc": x_bc, "y_bc": y_bc, "nets": nets, "need": need}
 
     def strip(self, p):
         plan, bc = self.plans[p], self.bc
@@ -315,7 +339,21 @@ class Banked(M.Macro):
                     x = what
                     items.append(self.via("V3", x, y, net))
                 xs.append(x)
-            if net == "CLK":
+            if net in plan["y6"]:
+                # Each terminal from its M3 track up to the net's M6 track: an M3 pad under its V2 (or the riser's
+                # V3), M4 along the terminal (M4's own way) to the M6 track, an M5 pad between V4 and V5.
+                y6 = plan["y6"][net]
+                for x in xs:
+                    items += [self.pad("M3", x, y, net), self.via("V3", x, y, net), self.m4(x, y, y6, net),
+                              self.via("V4", x, y6, net), self.pad("M5", x, y6, net), self.via("V5", x, y6, net)]
+                items.append(self.m6(y6, min(xs), max(xs), net))
+                if not self.free(items):
+                    raise M.Clash(f"{net}: its way up to its M6 track at y = {y6:.0f} meets another net")
+                self.draw(items)
+                if p == 0 and net == "CLK":                 # its only way to the clock: no M3 runs beside the M6
+                    x_bc = next(x for (kind, _), x in zip(ts, xs) if kind == "below")
+                    self.marks["V5 of CLK, the clock's M6 at the bank control"] = ("V5",) + self.g(x_bc, y6)
+            elif net == "CLK":
                 # The clock across the banks on M6 (about 5 ohm a um), not on its M3 track (about 190): at each
                 # terminal its V2 (or the riser's V3) on an M3 pad, and a stack up to the M6 line over the track.
                 for x in xs:
