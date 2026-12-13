@@ -50,7 +50,7 @@ SECOND = {"DVT1SS", "DSUB", "CIT"}     # freed only in the second pass
 def fixed(nd, kind):
     dev = nd["device"]
     return {
-        "TYPE": 1 if kind == "nmos" else -1, "GEOMOD": 0, "RDSMOD": 0, "CGEOMOD": 0,
+        "TYPE": 1 if kind == "nmos" else -1, "GEOMOD": 0, "RDSMOD": 2, "CGEOMOD": 0,
         "IGCMOD": 0, "IGBMOD": 0, "GIDLMOD": 0, "IIMOD": 0, "SHMOD": 0, "NQSMOD": 0,
         "L": nd["gate_length"] * 1e-9, "TFIN": nd["sheet_thickness"] * 1e-9,
         "HFIN": nd["sheet_width"] * 1e-9, "FPITCH": (nd["sheet_thickness"] + 20) * 1e-9,

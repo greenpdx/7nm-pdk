@@ -40,11 +40,17 @@ def cases(n_jobs):
     jobs = [(port22.CORNER, ROWS, COLS, name, dict(kw, over={"clk_tr": CLK_TR}, pex=pex)) for name, kw in D.cases(False)]
     with Pool(min(len(jobs), n_jobs)) as pool:
         res = pool.map(D.case, jobs, chunksize=1)
-    # one file for every corner (sram_dual_char.py reads its corner's cases from it): this corner's replaced
+    # one file for every corner (sram_dual_char.py reads its corner's cases from it): this corner's replaced,
+    # under a lock, as the corners may run side by side
+    import fcntl
     path = D.OUT / f"dual_ctl_{ROWS}x{COLS}_pex.json"
-    kept = [r for r in json.loads(path.read_text()) if r.get("corner") != port22.CORNER] if path.exists() else []
-    res = kept + res
-    path.write_text(json.dumps(res, indent=1, default=float) + "\n")
+    with open(D.OUT / f"dual_ctl_{ROWS}x{COLS}_pex.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        kept = [r for r in json.loads(path.read_text()) if r.get("corner") != port22.CORNER] if path.exists() else []
+        res = kept + res
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(res, indent=1, default=float) + "\n")
+        tmp.replace(path)
     res = [r for r in res if r.get("corner") == port22.CORNER]
     for r in res:
         print(("ok    " if r["ok"] else "FAILED"), r["case"], {k: v for k, v in r.items() if k.endswith(("_ps", "_mv", "_fj")) or k == "error"})

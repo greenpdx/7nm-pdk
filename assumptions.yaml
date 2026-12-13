@@ -187,6 +187,24 @@ macros:
   noise_gamma: 1.0            # a transistor's channel noise current is 4 k T gamma g: 2/3 in a long channel, more
                               # in a short one; 1 is a low value for a 7 nm gate, so the jitter is not overstated
 
+sram:
+  # The memory drawn on this node (sram/cell.py, sram/check.py). The cells' layouts are abstract
+  # and need no contacts. A layout that is compared with its schematic does, so the memory adds
+  # four layers. Their sizes come from numbers already here; nothing else is assumed of them.
+  gds:
+    PSEL: 2                   # marker: active area inside it is PMOS
+    LI: 11                    # the trench contact on source and drain, between two gates; also a strap from one active area to the next
+    CA: 13                    # contact from LI up to M1
+    CB: 14                    # contact from a gate up to M1, as wide as the gate and inside it (self-aligned), also over a channel
+  li_width: 23                # nm: the contact length the series resistance was computed with (parasitics/<node>.json)
+  # LI to a gate: the spacer (underlap). LI's and the contacts' least size and space: M1's.
+  gate_past_active: 4.5       # nm a gate reaches past the active area it crosses: a spacer's length, rounded up to the grid
+  # The bit cell: sheet widths in nm. No active area may be under a sheet width wide (ACTIVE.W), so the
+  # narrowest device, the pull-up, is one sheet width; the others keep the ratios of the cell the
+  # scaled macro was simulated with (pull-down 12, pass gate 8, pull-up 6; sram/port22.py).
+  cell: {pu: 12, pg: 16, pd: 24, rpd: 12, rpg: 12}
+  cell_tracks: 13             # the cell's size along its gates, in M1 pitches; across them it is two gate pitches
+
 baseline:
   node: 7nm
   corner: tt

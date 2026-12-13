@@ -49,7 +49,7 @@ def corner(node_name, name):
 
 def base(node_name, kind):
     a, dev = io(), common.node(node_name)["device"]
-    return {"TYPE": 1 if kind == "nmos" else -1, "GEOMOD": 1, "RDSMOD": 0, "CGEOMOD": 0, "IGCMOD": 0, "IGBMOD": 0,
+    return {"TYPE": 1 if kind == "nmos" else -1, "GEOMOD": 1, "RDSMOD": 2, "CGEOMOD": 0, "IGCMOD": 0, "IGBMOD": 0,
             "GIDLMOD": 0, "IIMOD": 0, "SHMOD": 0, "NQSMOD": 0, "TFIN": a["fin_width"] * 1e-9, "HFIN": a["fin_height"] * 1e-9,
             "FPITCH": a["fin_pitch"] * 1e-9, "EOT": a["eot"] * 1e-9, "TOXP": a["eot"] * 1e-9, "EPSROX": dev["eps_ox"],
             "EPSRSUB": dev["eps_si"], "NBODY": 1e21, "NSD": dev["source_drain_doping"] * 1e6, "RDSW": 0, "RSW": 0, "RDW": 0,
