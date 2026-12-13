@@ -147,7 +147,77 @@ def setup():
     D.OUT = C.OUT
     if not WIRES.exists():
         extract()
-    shutil.copy(WIRES, D.OUT / f"pex_{ROWS}x{COLS}.json")
+    # copied whole, then renamed: the corners may start side by side, and one must never read another's half-written copy
+    tmp = D.OUT / f"pex_{ROWS}x{COLS}.json.{os.getpid()}"
+    shutil.copy(WIRES, tmp)
+    tmp.replace(D.OUT / f"pex_{ROWS}x{COLS}.json")
+    return D
+
+
+def replica1_far(deck):
+    """Port 1's replica cells on the far end of the replica word line, as drawn (sram/macro.py: REPWL1 runs
+    from its driver along the replica row, then back over the array to the strip's RWLF). The 22 nm bench
+    (RWL1=3) builds the row but hangs the cells on a short line from the driver's end (rxrw XRWL0 XRWL1),
+    so port 1's amplifier fired a word line's delay early: at ff a 3-sigma read split only 55 mV.
+    The extracted REPWL1 (the row's segments) already holds the return, so the bench's guess at it
+    (rxrw's resistance, cxrw) goes; a 0 V source joins the row's far end to the cells' gates."""
+    segs = re.findall(r"^rxrt(\d+) \S+ (XRWT\d+) ", deck, re.M)
+    assert segs and [int(j) for j, _ in segs] == list(range(len(segs))), "the deck has no replica-1 row (rxrt0..)"
+    far = segs[-1][1]
+    assert far == f"XRWT{len(segs)}", far
+    for pat in (r"^rxrw XRWL0 XRWL1 \S+$", r"^cxrw XRWL1 VSS \S+$"):
+        assert len(re.findall(pat, deck, re.M)) == 1, f"the deck has not one {pat!r}"
+    deck = re.sub(r"^rxrw XRWL0 XRWL1 \S+$", f"vxrw {far} XRWL1 0", deck, flags=re.M)
+    return re.sub(r"^cxrw XRWL1 VSS \S+\n", "", deck, flags=re.M)
+
+
+def flow_fixes(D):
+    """What the column bench (sram/bench_nbl.py, at 128 rows, tt, ss and ff) found the macro's decks need,
+    put into every deck of the whole macro (sram_dual_ctl.macro: the column under test and both ports'
+    sense groups) on its way to ngspice. The other decks (the flip-flops' constraints, the pins'
+    capacitance, the leakage parts) are left as they are.
+    - The drawn group's read-line precharge (sram/periphery.py, group), both ports: two PMOS hold the read
+      lines MO and MOB at VDD while the port's bitlines are precharged. The 22 nm group netlist has none;
+      without them a read line sits low, pulls its bitline down when the read select opens, and the read
+      starts the wrong way (and at ff ngspice finds no starting point).
+    - The write-through precharge (sram/periphery.py, through) on the column under test: while the column
+      is written, the bitline its driver leaves high is held at VDD by a PMOS gated by NAND(WSEL, WG or WGB).
+    - Simulator only: 50 ohm in series with each signal source, 0.2 fF on WD and WDB, gear and rshunt=1e10.
+      With the models' RDSMOD=2 these got the column bench through every case it had aborted, its results
+      unchanged (a write's slack 129.3 / 130.0 ps against 129.4 / 130, its cycle 292.8 against 292.9)."""
+    if getattr(D, "_flow_fixes", False):
+        return D
+    run = D.run
+    P, N = "ptm22_pfet", "ptm22_nfet"
+    signal = re.compile(r"dd|ss", re.I)
+
+    def fixed(deck, files, timeout=7200):
+        if "\nxg0 MO MOB WD WDB SAE WG WGB " in deck:
+            for need in ("\nxg1 XMO XMOB ", "\nMPB WBL0 pre_8 ", " wsel0_8 ", " PREB ", " XPREB ", "\n.ic "):
+                assert need in deck, f"the macro's deck has no {need.strip()!r}"
+            out = []
+            for line in deck.splitlines():       # 50 ohm in series with each top-level signal source
+                f = line.split()
+                if len(f) >= 4 and f[0][:1].lower() == "v" and f[2] == "0" and "#" not in f[0] and not signal.search(f[0]) and not signal.search(f[1]):
+                    out += [" ".join([f[0], f[1] + "_src", "0"] + f[3:]), f"R{f[0]}_s {f[1]}_src {f[1]} 50"]
+                else:
+                    out.append(line)
+            deck = "\n".join(out)
+            add = ["cfix_wd WD 0 0.2f", "cfix_wdb WDB 0 0.2f",
+                   f"MPMO MO PREB VDD VDD {P} w=135n l=22n", f"MPMOB MOB PREB VDD VDD {P} w=135n l=22n",
+                   f"MXPMO XMO XPREB VDD VDD {P} w=135n l=22n", f"MXPMOB XMOB XPREB VDD VDD {P} w=135n l=22n"]
+            for side, bl, g in (("L", "WBL0", "WGB"), ("R", "WBLB0", "WG")):     # BL held while WGB pulls BLB, and the other way
+                h = f"hold{side}"
+                add += [f"MH{side} {bl} {h} VDD VDD {P} w=540n l=22n",
+                        f"MH{side}1 {h} wsel0_8 VDD VDD {P} w=270n l=22n", f"MH{side}2 {h} {g} VDD VDD {P} w=270n l=22n",
+                        f"MH{side}3 {h} wsel0_8 {h}x VSS {N} w=360n l=22n", f"MH{side}4 {h}x {g} VSS VSS {N} w=360n l=22n"]
+            add.append(".options method=gear rshunt=1e10")
+            deck = deck.replace("\n.ic ", "\n" + "\n".join(add) + "\n.ic ", 1)
+            deck = replica1_far(deck)
+        return run(deck, files, timeout)
+
+    D.run = fixed
+    D._flow_fixes = True
     return D
 
 
@@ -167,7 +237,8 @@ def main():
     if what == "wires":
         extract(*(int(a) for a in sys.argv[2:4] if "=" not in a))
         return 0
-    setup()
+    os.environ.setdefault("SRAM_STEP", "0.25")     # the time step the column bench passed every corner with (port22.dual reads it)
+    flow_fixes(setup())
     dual = use()
     if what == "cases":
         ok = dual.cases(n)

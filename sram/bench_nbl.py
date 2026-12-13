@@ -15,8 +15,8 @@ its first digit; the rest of it is a free label (w256ss is option w):
   w  write-through precharge, as drawn in sram/periphery.py (through): the written column's high bitline
      held at VDD by a PMOS whose gate is NAND(WSEL, WG or WGB)
   s  port 0 reads with 3 sigma between the cell and its sense amplifier
-The corner is SRAM_CORNER's (sram/port22.py). Environment, simulator only: SIM_FIX=1 the models with
-RDSMOD=2, 50 ohm in series with each signal source and 0.2 fF on WD/WDB; SPICE_OPTS added as .options;
+The corner is SRAM_CORNER's (sram/port22.py). Environment, simulator only: SIM_FIX=1 (the models' RDSMOD=2 is now the kit's own)
+50 ohm in series with each signal source and 0.2 fF on WD/WDB; SPICE_OPTS added as .options;
 SRAM_STEP the time step in ps; C_DRAIN_AF the devices' drain node capacitance; DUMP_DECK writes the deck."""
 import json
 import os
@@ -44,13 +44,8 @@ def job1(j):
     D = native.setup()
     import os
     D.STEP = float(os.environ.get("SRAM_STEP", "0.25"))
-    if os.environ.get("SIM_FIX") == "1":   # bench only: the models with RDSMOD=2 (internal S/D nodes collapse)
-        new = D.OUT / ("rdsmod2_" + port22.MODELS.name)
-        txt = port22.MODELS.read_text()
-        assert "RDSMOD=0" in txt
-        new.write_text(txt.replace("RDSMOD=0", "RDSMOD=2"))
-        assert str(port22.MODELS) in port22.HEAD
-        port22.HEAD = port22.HEAD.replace(str(port22.MODELS), str(new))
+    # SIM_FIX's model part (RDSMOD=2, no internal S/D nodes) is now in the kit's own model files
+    assert "RDSMOD=2" in port22.MODELS.read_text() and "RDSMOD=0" not in port22.MODELS.read_text()
     if os.environ.get("C_DRAIN_AF"):    # the device drain node's capacitance (port22 has 2 aF)
         port22.C_DRAIN = float(os.environ["C_DRAIN_AF"]) * 1e-18
     import sram_bank_ctl as BC
