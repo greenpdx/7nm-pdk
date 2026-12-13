@@ -45,10 +45,11 @@ from .logic import pack
 
 MW, M2W, MP, CPP, END, W, H = C.MW, C.M2W, C.MP, C.CPP, C.END, C.W, C.H
 GROUP = 4                                   # bits to a data bit: the column mux
-SPACE = {"M1": 13.5, "M2": 19.0, "M3": 13.5, "M4": 27.0, "M5": 27.0, "V1": 13.5, "V2": 19.0, "V3": 13.5, "V4": 27.0}
-VIA = {"V1": MW, "V2": M2W, "V3": MW, "V4": 27.0}
-METAL_PAD = {"M2": (M2W, M2W), "M3": (M2W, MW), "M4": (27.0, 27.0)}     # M3 as high as a track: under V2, which is wider
-LAYERS = ["M1", "M2", "M3", "M4", "M5"]
+SPACE = {"M1": 13.5, "M2": 19.0, "M3": 13.5, "M4": 27.0, "M5": 27.0, "M6": 54.0, "M7": 54.0,
+         "V1": 13.5, "V2": 19.0, "V3": 13.5, "V4": 27.0, "V5": 27.0, "V6": 54.0}
+VIA = {"V1": MW, "V2": M2W, "V3": MW, "V4": 27.0, "V5": 27.0, "V6": 54.0}
+METAL_PAD = {"M2": (M2W, M2W), "M3": (M2W, MW), "M4": (27.0, 27.0), "M5": (27.0, 27.0)}     # M3 as high as a track: under V2, which is wider
+LAYERS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7"]     # M6 and M7: only a banked memory's (sram/banked.py)
 M4W = 27.0
 SPINE_W = 108.0                             # an M4 supply spine's width
 STRIPE_W = 54.0                             # an M5 supply stripe's width

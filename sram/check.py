@@ -50,7 +50,7 @@ from pdk import drc as kit_drc  # noqa: E402
 from sram import cell as C  # noqa: E402
 
 NODE = C.NODE
-METALS = ["M1", "M2", "M3", "M4", "M5"]
+METALS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7"]       # M6 and M7: the buses between a banked macro's banks
 N_CLASS, P_CLASS = f"NFET_{NODE[:-2]}", f"PFET_{NODE[:-2]}"
 
 
