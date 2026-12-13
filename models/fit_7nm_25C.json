@@ -21,7 +21,7 @@
   "fixed": {
    "TYPE": 1,
    "GEOMOD": 0,
-   "RDSMOD": 0,
+   "RDSMOD": 2,
    "CGEOMOD": 0,
    "IGCMOD": 0,
    "IGBMOD": 0,
@@ -103,7 +103,7 @@
   "fixed": {
    "TYPE": -1,
    "GEOMOD": 0,
-   "RDSMOD": 0,
+   "RDSMOD": 2,
    "CGEOMOD": 0,
    "IGCMOD": 0,
    "IGBMOD": 0,
