@@ -581,11 +581,6 @@ def interp(xs, ys, x):
     return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k])
 
 
-def elmore(wire, c_far_ff):
-    """ps: a wire's delay, its resistance end to end driving half its own capacitance and c_far."""
-    return 0.69 * wire["r_ohm"] * (wire["c_ff"] / 2 + c_far_ff) * 1e-3
-
-
 def compose(banks):
     w = measure(banks)
     bank = json.loads(out(f"char_128x128_{CORNER}.json").read_text())

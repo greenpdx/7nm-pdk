@@ -15,7 +15,7 @@ its first digit; the rest of it is a free label (w256ss is option w):
   w  write-through precharge, as drawn in sram/periphery.py (through): the written column's high bitline
      held at VDD by a PMOS whose gate is NAND(WSEL, WG or WGB)
   s  port 0 reads with 3 sigma between the cell and its sense amplifier
-The corner is SRAM_CORNER's (sram/port22.py). Environment, simulator only: SIM_FIX=1 (the models' RDSMOD=2 is now the kit's own)
+The corner is SRAM_CORNER's (sram/port22.py). Environment, simulator only: SIM_FIX=1 (the models' RDSMOD=2 is now the kit's own):
 50 ohm in series with each signal source and 0.2 fF on WD/WDB; SPICE_OPTS added as .options;
 SRAM_STEP the time step in ps; C_DRAIN_AF the devices' drain node capacitance; DUMP_DECK writes the deck."""
 import json
